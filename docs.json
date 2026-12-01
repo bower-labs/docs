@@ -55,6 +55,8 @@
               "ai-and-search/personal-preferences",
               "ai-and-search/workspace-instructions",
               "ai-and-search/live-agent-mode",
+              "ai-and-search/your-bower",
+              "ai-and-search/practice-run",
               "ai-and-search/live-run-transcripts",
               "ai-and-search/voice-commands-by-device",
               "ai-and-search/visual-reference-sets",
