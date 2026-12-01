@@ -1,6 +1,6 @@
 ---
 title: "Set up your glasses"
-description: "Pair Bower Glasses with the Bower app, connect them to Wi-Fi, turn on voice commands, and install firmware updates."
+description: "Pair Bower Glasses with the Bower app, turn on voice commands, link them to your phone, and install firmware updates."
 ---
 
 import GlassesVisualGuide from '/snippets/glasses-visual-guide.mdx';
@@ -15,11 +15,11 @@ Turn the glasses on and put them in pairing mode, then open the **Devices** tab 
   <Step title="Bluetooth">
     Pair the glasses with your phone. On Android, allow Bluetooth and Location when asked.
   </Step>
-  <Step title="Wi-Fi">
-    Tap **Scan for networks**, choose your network, and tap **Join**. The glasses need a network to capture, so you can't skip this step.
-  </Step>
   <Step title="Voice">
     Tap **Enable voice commands** to download the speech model, about 75 MB, once. Voice commands are recognized on your phone. You can skip this step and turn on **Idle voice commands** later in **Profile → Settings → Communication**.
+  </Step>
+  <Step title="Link">
+    Your glasses start their own network and your phone joins it. When your iPhone asks to join your glasses' network, tap **Join**; on Android, tap **Connect**. Where mobile data is slow, tap **Connect over Wi-Fi instead**. See [How your glasses connect](/bower-glasses/connectivity).
   </Step>
   <Step title="Firmware">
     Bower checks for a glasses update and installs it. Keep the screen open until it finishes.
@@ -33,14 +33,7 @@ After the first time, the glasses reconnect without repeating setup.
 
 ## Hear Bower in your glasses on iPhone
 
-iPhone connects the glasses' speakers separately from the glasses themselves. Until you pair them once, Bower speaks from your phone. On the **Devices** tab, tap **Glasses audio** and follow the guide:
-
-1. Keep your glasses on and connected.
-2. Open the iPhone **Settings** app and tap **Bluetooth**.
-3. Under **Other Devices**, tap the name that starts with "Mentra Live".
-4. Come back to the Bower app. The screen updates on its own.
-
-If "Mentra Live" isn't in the list, start a live session with your glasses and check again. When it's working, the row reads **On · Bower speaks through your glasses**.
+On iPhone, pair the glasses' speakers once in **Settings → Bluetooth**, or Bower speaks from your phone. See [Hear Bower through your glasses on iPhone](/bower-glasses/connectivity#hear-bower-through-your-glasses-on-iphone).
 
 ## Choose a workspace
 

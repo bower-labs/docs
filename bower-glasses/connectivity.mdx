@@ -1,0 +1,100 @@
+---
+title: "How your glasses connect"
+sidebarTitle: "Connectivity"
+description: "Phone link or Cloud, what each one uses, keeping the link up, guest and enterprise Wi-Fi, and hearing Bower through your glasses on iPhone."
+---
+
+Bower Glasses talk to your phone over Bluetooth for control, voice commands and audio. Photos, video and Live video need a second, faster connection. You choose which one under **Connection** on the **Devices** tab of the Bower app.
+
+## Phone link or Cloud
+
+| | **Phone link** (default) | **Cloud** |
+| --- | --- | --- |
+| How it works | Your glasses run their own network and your phone joins it. | Your glasses join a Wi-Fi network. Your phone must be on the same network. |
+| Internet comes from | Your phone: mobile data, or on some Android phones a Wi-Fi network it is also on | The Wi-Fi network |
+| Use it | In most places, including where your glasses can't join the Wi-Fi | Where mobile data is slow and you have a Wi-Fi network you can both join |
+| Captures | Come over to your phone, which uploads them | Go up over the Wi-Fi |
+| Live and *"Hey Bower"* | Use your phone's internet. Your glasses send what they see to your phone over the link. | Go over the Wi-Fi |
+| Firmware updates | Your phone downloads the update, often 100 MB or more, and sends it to your glasses | Your glasses download it over the Wi-Fi |
+| [Glasses storage](#glasses-storage) | Available | Switch to Phone link to use it |
+
+### Change the connection
+
+1. Connect your glasses, then open the **Devices** tab.
+2. Under **Connection**, choose **Phone link** or **Cloud**.
+3. For **Cloud**, a **Wi-Fi** section appears. Tap **Scan for networks**, choose your network and tap **Join**. Put your phone on the same network.
+
+The choice takes effect straight away and applies to every pair of glasses you use with this phone. If you see **Phone link is still on**, your glasses are finishing a transfer. Phone link turns off when they are done.
+
+### What Phone link uses on your phone
+
+- **On iPhone**, the glasses' network takes your phone's Wi-Fi while it is linked, so everything goes over mobile data. An iPhone with no mobile data has no internet while linked. Choose **Cloud**, or untick **Stay linked** when you need your Wi-Fi back.
+- **On Android**, uploads use mobile data unless your phone can stay on a second Wi-Fi network.
+- **Right after an iPhone links**, its internet can take a minute or two to settle, and a Live session started then may reconnect once.
+
+If a firmware update can't download while your iPhone is linked, tap **Download first**. Your phone downloads the update over its own connection, then links to your glasses again to send it.
+
+## Linking to your phone
+
+Setup links your glasses the first time, at the **Link** step. When your iPhone asks to join your glasses' network, tap **Join**. On Android, tap **Connect**. That network has no internet of its own, so your phone may warn you about that: it is expected.
+
+After that, your glasses link again each time they connect. The line under **Phone link** on the **Devices** tab says where things stand:
+
+| Status | What to do |
+| --- | --- |
+| **On · linked directly to this phone** | Nothing. Captures and Live video work. |
+| **On · linking to this phone…** | Wait. Bower tries up to five times on its own. |
+| **On · couldn't link to this phone** | Tap **Try again**. Or join the network named under the status from your phone's Wi-Fi settings, with the password shown. |
+| **On · not linked to this phone** | Tap **Link to this phone**. |
+| **Not linked to this phone · your glasses are on Wi-Fi** | Captures still work if your phone is on the same Wi-Fi. Tap **Link to this phone** to link directly. |
+| **Paused · not linking to this phone** | **Stay linked** is unticked. Tick it to link again. |
+
+If the hint says your phone's Wi-Fi or Location is off, or that Bower may not use Location, turn them on in your phone's settings and try again.
+
+## Staying linked, sleep and the background
+
+Your glasses turn their own network off after about two minutes with nothing happening, to save battery. On **Cloud**, they also power their Wi-Fi down when idle, and Bower rejoins when it needs it.
+
+**Stay linked**, under **Phone link** and on by default, keeps the link up while you use your glasses:
+
+- **On iPhone**, it holds while Bower is open or running in the background.
+- **On Android**, it holds while Bower is on screen. In the background the link drops after about two minutes, and comes back when you open Bower.
+- **Neither phone lets an app join a network from the background.** If the link dropped while Bower was in the background, open Bower and it links again.
+
+Untick **Stay linked** when you are not using your glasses, so your phone stops joining their network.
+
+To stop your phone locking during a session, turn on **Keep screen awake** in **Profile → Settings → Display**. It is on by default. The power button still locks the screen.
+
+## Guest, hotel and enterprise Wi-Fi
+
+Your glasses can't join two kinds of network:
+
+- **Networks with a sign-in page**, common in hotels, conference venues and guest Wi-Fi.
+- **Enterprise networks** that ask for a username as well as a password, such as eduroam and many university and hospital networks.
+
+Bower can't tell these apart in the network list. Joining one fails with **Couldn't join** or **Your glasses couldn't connect**. Use **Phone link** instead: your glasses need no outside network, and your phone uses its own internet.
+
+Some guest and meeting-room networks also keep devices on them apart. On **Cloud**, Live then says **Your glasses couldn’t reach this phone over this Wi-Fi**, and there is no video. Switch to **Phone link**.
+
+## Hear Bower through your glasses on iPhone
+
+iPhone pairs the glasses' speakers separately from the glasses themselves, and apps can't do it for you. Until you pair them once, Bower speaks from your phone. Android pairs the speakers on its own.
+
+1. Keep your glasses on and connected.
+2. On the **Devices** tab, under **Glasses**, tap **Glasses audio**.
+3. Open the iPhone **Settings** app and tap **Bluetooth**.
+4. Under **Other Devices**, tap the name that starts with "Mentra Live".
+5. Come back to the Bower app. The screen updates on its own.
+
+If "Mentra Live" isn't in the list, start a live session with your glasses and check again.
+
+| **Glasses audio** reads | Meaning |
+| --- | --- |
+| **On · Bower speaks through your glasses** | Working. |
+| **Off · Bower speaks from this phone** | The speakers aren't paired. Follow the steps above. |
+| **Off · this phone is using another audio device** | Earbuds, a car or another speaker has the audio. Disconnect it, then check again. |
+| **Tap to check** | Bower hasn't checked yet. |
+
+## Glasses storage
+
+**Glasses storage**, under **Glasses** on the **Devices** tab, shows the photos and videos still on your glasses. It needs Phone link. On Cloud, tap **Switch to Phone link** to use it, and switch back afterwards if you want.
