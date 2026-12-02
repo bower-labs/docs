@@ -91,6 +91,14 @@ In chat, when Bower searches the web, opens a web page, reads a file from your w
 
 The check catches most such instructions, not every one, so read what Bower reports from an outside source with the care you would give the source itself. Now and then a legitimate source is blocked, most often a page that quotes such instructions, like an article about AI security. If you need it, open the source yourself and paste the parts you need into the chat, and use the thumbs down on the reply to tell us.
 
+## When Bower marks values it can't trace
+
+In chat, Bower checks the measured values in each reply, such as concentrations, yields, temperatures and percentages, against everything it read or you typed in the conversation. When a reply states two or more values that appear in none of them, Bower adds a note at the end that names those values. A value Bower calculated without running code, converted to another unit or recalled from memory is named too, because it can't be matched to a source.
+
+When you see the note, open the note, file or protocol the values should come from and check them before you use them. If they belong in a note, ask Bower to read that item first, for example *"read my PCR run note, then summarize the yields"*.
+
+Bower doesn't add the note when the conversation includes an image or a file attached directly to a message, because it can't match values against what it saw there. Read values from attachments with the same care. Live agent mode isn't checked.
+
 ## Bower or search?
 
 Use [search](/ai-and-search/hybrid-search) to find a note or file you know exists. Use Bower to answer a question, summarize, compare, research the literature, or make changes, with an answer that cites its sources.
