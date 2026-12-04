@@ -26,10 +26,19 @@
             ]
           },
           {
+            "group": "How-to guides",
+            "pages": [
+              "how-to/run-a-protocol-hands-free",
+              "how-to/capture-and-find-it-later",
+              "how-to/write-up-a-run"
+            ]
+          },
+          {
             "group": "Bower Glasses",
             "pages": [
               "bower-glasses/overview",
               "bower-glasses/set-up",
+              "bower-glasses/connectivity",
               "bower-glasses/capture",
               "bower-glasses/live-and-protocols",
               "bower-glasses/troubleshooting",
