@@ -26,10 +26,19 @@
             ]
           },
           {
+            "group": "How-to guides",
+            "pages": [
+              "how-to/run-a-protocol-hands-free",
+              "how-to/capture-and-find-it-later",
+              "how-to/write-up-a-run"
+            ]
+          },
+          {
             "group": "Bower Glasses",
             "pages": [
               "bower-glasses/overview",
               "bower-glasses/set-up",
+              "bower-glasses/connectivity",
               "bower-glasses/capture",
               "bower-glasses/live-and-protocols",
               "bower-glasses/troubleshooting",
@@ -70,6 +79,7 @@
             "group": "Integrations",
             "pages": [
               "integrations/connectors",
+              "integrations/microsoft-admin-consent",
               "integrations/ai-app-access"
             ]
           },
@@ -119,6 +129,7 @@
           {
             "group": "November 2026",
             "pages": [
+              "changelog/2026-11-13-download-several-items-as-one-zip",
               "changelog/2026-11-11-memories-about-you"
             ]
           },
@@ -330,7 +341,7 @@
   "redirects": [
     {
       "source": "/ai-and-search/protocol-step-videos",
-      "destination": "/ai-and-search/live-agent-mode#step-cards"
+      "destination": "/organisation/protocols#how-do-i-edit-steps-and-sections"
     },
     {
       "source": "/integrations/mcp-server-reference",

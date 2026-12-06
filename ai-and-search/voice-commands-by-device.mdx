@@ -46,7 +46,7 @@ Hearing **"Bower"** on its own is enough to start a *"Hey Bower"* conversation, 
 
 These work in the Bower app, in your phone's browser, and on Bower Glasses.
 
-{/* VOICE_COMMANDS:live START sha256=4413cd5d1e545c65fef67237158b7f6a99f7be388a272507724eeadf32ef6cc3 (generated in bower-labs/bower by pnpm docs:voice:generate; do not edit) */}
+{/* VOICE_COMMANDS:live START sha256=c83907cbcd88e7b0a71e4a96778bcc31d906b942d873b0c48608856f75adbf89 (generated in bower-labs/bower by pnpm docs:voice:generate; do not edit) */}
 | Say | What happens |
 | --- | --- |
 | *"Take a photo"* · *"Take a snapshot"* | Saves what the camera sees. |
@@ -54,7 +54,7 @@ These work in the Bower app, in your phone's browser, and on Bower Glasses.
 | *"Stop recording"* · *"End the recording"* | Stops the clip. Say the word "recording": a bare *"stop"* or *"that's enough"* doesn't end it, because people say those while filming. |
 | *"Note, the pellet is loose"* · *"Make a note that the buffer was cold"* | Saves what you said after the word "note", in your own words, as a note. Start with the note request. *"Take a note"* on its own makes Bower ask what to write. |
 | *"Write a summary of this run as a note"* | Bower writes the note for you. |
-| *"Show me the gel from last week"* · *"Show me the video for this protocol"* | Shows it on your phone. |
+| *"Show me the gel from last week"* | Shows it on your phone. |
 | *"Let me know when the gel turns pink"* | Sets a [visual watcher](/ai-and-search/live-agent-mode#visual-watchers). |
 | *"Bower, standby"* · *"Go to sleep"* · *"Goodbye Bower"* (Bower app and Bower Glasses) | Puts Bower in standby. The session ends after 2 minutes in standby. |
 | *"Hey Bower"* · *"Wake up"* (Bower app and Bower Glasses) | Wakes Bower from standby. |
@@ -66,14 +66,15 @@ On Bower Glasses, the outside-a-session commands are off during a live session, 
 
 ### Standby
 
-{/* VOICE_COMMANDS:browserStandby START sha256=1029fb7cf42d6836b81deeb3cfc38d40ab301b63deb01e67b3838cd57d12fa4d (generated in bower-labs/bower by pnpm docs:voice:generate; do not edit) */}
+{/* VOICE_COMMANDS:browserStandby START sha256=01b85e880485ba9ea1f53510eabaf11ff06c2bf80946e61763ac8a20854fc9c7 (generated in bower-labs/bower by pnpm docs:voice:generate; do not edit) */}
 | Say | What happens |
 | --- | --- |
 | *"Go to standby"* · *"Standby mode"* · *"Go to sleep"* · *"Goodbye Bower"* | Puts Bower in [standby](/ai-and-search/live-agent-mode#standby-mode). |
-| *"Hey Bower"* · *"Hello Bower"* · *"Hi Bower"* | Wakes Bower. |
+| *"Bower"* · *"Hey Bower"*, then your question | Wakes Bower. Say "Bower" after a pause, or "Hey Bower". In wake word mode, Bower answers one question and its follow-ups, then waits for its name again. |
+| *"Thank you"* · *"That's all"* | In wake word mode, ends the follow-up and puts Bower on standby straight away. |
 {/* VOICE_COMMANDS:browserStandby END */}
 
-These work in the Bower app, on Bower Glasses and in your phone's browser. In the app and on the glasses, *"Wake up"* on its own also wakes Bower. A standby phrase works as a short command, not inside a longer sentence.
+The standby phrases work in the Bower app, on Bower Glasses and in your phone's browser. Waking on *"Bower"* alone, and *"Thank you"* or *"That's all"* to end a follow-up, work in your phone's browser; in the app and on the glasses, say *"Hey Bower"* or *"Wake up"*. A standby phrase works as a short command, not inside a longer sentence.
 
 ## Running a protocol
 
