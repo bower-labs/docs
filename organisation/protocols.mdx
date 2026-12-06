@@ -14,7 +14,7 @@ A protocol is made of:
 - **Versions** that lock once approved.
 - **Runs**, a record of each time someone worked through the protocol.
 
-To change a protocol, edit its steps in a draft version. Bower writes the protocol's plain text from the steps, for search and for AI apps, so you never edit that text directly.
+To change a protocol, edit its steps in a draft version.
 
 ## How do I create a protocol?
 
@@ -23,8 +23,6 @@ To change a protocol, edit its steps in a draft version. Bower writes the protoc
 3. Choose one:
    - **Drop a PDF or Word method.** Drop a PDF or Word (.docx) document onto the window, or click to choose one, then click **Create protocol**. Bower reads the steps out of it, and you correct anything it gets wrong.
    - **Start from scratch.** You get a draft with one section, **Procedure**, ready for its first step, and empty **Acceptance criteria**, **Materials & equipment**, **Safety** and **Troubleshooting** sections in the sidebar. Rename or remove any of them.
-
-Any procedure can be a protocol: a lab method, a general SOP, a maintenance routine or the steps for troubleshooting an instrument.
 
 Create and edit protocols on the web, or build one by talking to Bower in a live session: see [Creating a protocol by voice](/ai-and-search/live-agent-mode#creating-a-protocol-by-voice). The Bower app on your phone is otherwise for opening and running them.
 
@@ -49,7 +47,7 @@ At the top are the title and the **version bar**, which shows the version's stat
 
 Once a protocol has more than one version, the header shows the number and state together, such as **● v2 approved**. The dot is green for the version runs use, blue for a draft and gray for an earlier version. To open another version, click it in **Lineage** in the sidebar. While you're on the version runs use and a draft exists, a line under the header says so, with a link to open the draft.
 
-A protocol opens on its newest version, which may be a draft. **Execute Protocol** appears only on the version runs use. On a draft, a line under the header names that version, such as **Runs use v2 until this is approved. Open v2**; click **Open v2** to go to it.
+A protocol opens on its newest version, which may be a draft. On a draft, a line under the header names that version, such as **Runs use v2 until this is approved. Open v2**; click **Open v2** to go to it.
 
 Below the version bar:
 
@@ -144,7 +142,7 @@ Runs start on your phone, at the bench. Open the protocol's version runs use and
 
 Open the run on your computer and click **Resume on your phone** in its **Summary**. Scan the QR code with your phone's camera: it opens this run in your phone's browser, in this run's workspace, even if your phone was in another one. Tap **Execute protocol** there to open Live and pick the run up where it stopped.
 
-The button shows only on a computer, on an open run, paused or in progress, that you started. The QR code holds only the run's address, so your phone asks you to sign in if it isn't already.
+The button shows only on a computer, on an open run, paused or in progress, that you started. Your phone asks you to sign in if it isn't already.
 
 ### What do the run labels mean?
 
@@ -168,7 +166,7 @@ No. A **Completed** or **Ended early** run is a fixed record; start a new run to
 
 In the protocol library, click a protocol's run count, such as **3 runs · 1 open**, to show its runs underneath, newest first. Protocols with an open run show them already.
 
-- **Active runs** and **Paused** in the toolbar each list only protocols with a run in that state, and under each one show only those runs. Each shows how many runs in your workspace are in that state. Turn both on to see every run that isn't finished. The protocol's run count still counts every run.
+- **Active runs** and **Paused** in the toolbar each list only protocols with a run in that state, and under each one show only those runs. Each shows how many runs in your workspace are in that state. Turn both on to see every run that isn't finished.
 - The **Protocol** filter shows one protocol's runs. **View all in Protocols** on a protocol's page does the same.
 
 ### How do I see when a protocol was last run?
@@ -186,7 +184,7 @@ Click a run to open its record. The header shows who ran it, when, which version
   - A note made on a step reads in full beside the step's captures, oldest first: who wrote it, when, and its text. A long note is folded to a few lines, with **Show more**.
 - **Run analysis**, at the foot of the record, holds the notes about the run as a whole and the captures that belong to no step, in the order they were taken. **View analysis** in the **Summary** jumps there.
   - A note reads in place: who wrote it, when, **Edited** and the time if it changed later, then its text, with **Show more** on a long one. Images show as a count, such as **2 images**; open the note to see them. Edits made elsewhere show here straight away.
-  - **Add a note** adds your own note to the run as a whole, never to the step the run is on, in the same editor and formatting as any note. Click **Add note** to save it as an ordinary note linked to the run, with its own [version history](/capture/version-history). It is saved in the run's collection, like the notes from Live. An image or a table alone is enough; a note with no words is titled **Note**. A note added by someone other than the person who ran it shows who added it. Anyone who can edit in the workspace can add a note; guests can only read them.
+  - **Add a note** adds your own note to the run as a whole, never to the step the run is on, in the same editor and formatting as any note. Click **Add note** to save it as an ordinary note linked to the run, with its own [version history](/capture/version-history). It is saved in the run's collection. A note added by someone other than the person who ran it shows who added it. Anyone who can edit in the workspace can add a note; guests can only read them.
   - **Dictate** records you; Bower transcribes it and adds the text when you stop.
   - Add images with the toolbar, the slash menu, paste or drag. They upload into the note when you click **Add note**. If one fails, Bower tells you and saves the note without it, so open the note to add it again. Diagrams can be added once the note is saved.
 - **Steps done** in the **Summary** counts the steps marked, such as **2 of 3 (1 skipped)**.
@@ -213,11 +211,11 @@ A run record has a **⋮** menu at the top right of the page.
 2. Click **⋮**, then **Export**, then **PDF**.
 3. In your browser's print dialog, print it, or choose "Save as PDF".
 
-The printout is laid out for paper, in the record's order: the protocol title and run number with a link back to Bower, the **Summary** facts as a table, every step with its status, time, amounts, written method and captures (photos as pictures, notes as their text, a video, voice note or file by its name, linked to it in Bower; a note with pictures says how many, with a link to see them), **Run analysis**, and the run's signatures. A link in a note or written method prints its address after its text, since paper can't be clicked. It holds only what you can see on the record. A signed run's printout is a reading copy. For the signed record itself, see [Export a signed record](/organisation/electronic-signatures#export-a-signed-record).
+The printout is laid out for paper, in the record's order: the protocol title and run number with a link back to Bower, the **Summary** facts as a table, every step with its status, time, amounts, written method and captures (photos as pictures, notes as their text, a video, voice note or file by its name, linked to it in Bower; a note with pictures says how many, with a link to see them), **Run analysis**, and the run's signatures. It holds only what you can see on the record. A signed run's printout is a reading copy. For the signed record itself, see [Export a signed record](/organisation/electronic-signatures#export-a-signed-record).
 
 ### Where are a run's notes saved?
 
-In a collection for the run, inside your workspace's **Live sessions** collection, named after the protocol and run, such as **Soil DNA Extraction QC · Run 4**. Notes and captures from Live and notes added on the run record all go there, whoever made them. If the workspace has no **Live sessions** collection, or you can't add to it, they are saved at the top level of the workspace. See [Where are my Live notes and captures saved?](/ai-and-search/live-agent-mode#where-are-my-live-notes-and-captures-saved)
+In one collection for the run, named after the protocol and run. Notes and captures from Live and notes added on the run record all go there, whoever made them. See [Where are my Live notes and captures saved?](/ai-and-search/live-agent-mode#where-are-my-live-notes-and-captures-saved)
 
 ### Runs and versions on the protocol page
 
