@@ -8,9 +8,10 @@ A call is a voice and video call between members of one workspace. Calls on the 
 ## How calls work
 
 - **Two kinds of call.** **Start a call** opens a new call. **Join the workspace room** joins a call that every workspace always has, listed as **Workspace room**.
-- **Who can start and join.** Any member can join. Viewers can join calls but not start them.
+- **Who can start and join.** Anyone in the workspace can join a call. Guests can't use **Start a call**.
 - **Who is told.** When someone starts a call, the other members get a notice on the web and a notification on their phone. Nothing rings: you choose whether to join.
-- **Ending.** Leaving takes only you out; the call keeps going for everyone else. A call closes on its own shortly after the last person leaves. The person who started the call, or a workspace Owner or Admin, can end it for everyone.
+- **The host.** Whoever opens a call is its host: the person who starts it, or the first to join the workspace room or an earlier call when nobody is in it. The other members are told the call started.
+- **Ending.** Leaving takes only you out; the call keeps going for everyone else. A call closes on its own shortly after the last person leaves. The host, or a workspace Owner or Admin, can end it for everyone.
 - **Chat.** Messages in a call's chat reach everyone in it, on the web and in the app. Chat is not saved after the call.
 - **Not recorded.** Bower doesn't record or transcribe calls, and Bower's AI doesn't join them.
 
@@ -18,7 +19,7 @@ A call is a voice and video call between members of one workspace. Calls on the 
 | --- | --- |
 | People in one call | 12 |
 | Longest call | 4 hours, then the call ends |
-| Rejoining a call you started with **Start a call** | Up to 24 hours after it last ended |
+| Joining a call made with **Start a call** again | Up to 24 hours after it last ended |
 
 Calls aren't available in workspaces that hold protected health information. See [HIPAA compliance](/trust-center/hipaa-compliance).
 
@@ -41,7 +42,7 @@ When a colleague starts a call, a **Call started** notice appears at the bottom 
 | **Open chat** | Message everyone in the call. |
 | **Call settings** | Choose your microphone, camera and speaker, the **Video quality**, **Noise suppression** and **Mirror my video**. |
 | **Leave call** | Leave. The call carries on without you. |
-| **End for everyone** | Disconnect everyone. Shown only to the person who started the call and to workspace Owners and Admins. |
+| **End for everyone** | Disconnect everyone. Shown only to the host and to workspace Owners and Admins. |
 
 If your browser blocks the camera or microphone, you still join, without them. Allow access in your browser's site settings, then turn them on.
 
@@ -65,7 +66,7 @@ When a colleague starts a call, you get a notification such as *"Ana started a c
 | **Switch camera** | Swap between the front and back camera. |
 | **Open chat** | Message everyone in the call. |
 | **Leave call** | Leave. The call carries on without you. |
-| **End for everyone** | Disconnect everyone, after you confirm. Bower refuses if you didn't start the call and aren't a workspace Owner or Admin. |
+| **End for everyone** | Disconnect everyone, after you confirm. Bower refuses unless you're the host or a workspace Owner or Admin. |
 | **Close** (the down arrow) | Hide the call screen. The call keeps running; tap **Resume** on the **Dashboard** card to go back. |
 
 You can see a screen someone presents from the web, but you can't present from the phone. The phone plays the call through its speaker unless a Bluetooth headset is connected. On Android, a **Bower call** notification stays while you're in the call; its button leaves the call.
@@ -76,18 +77,19 @@ To stop call notifications, turn off notifications for Bower in your phone's set
 
 When your glasses are connected, choose **Glasses** next to **From** before you join, or switch between **Phone** and **Glasses** during the call. With **Glasses**, the others see what your glasses see, and they hear you through the glasses, which act as a headset for your phone.
 
-You can't go live with Bower during a call, or start a call during a live session. End one before you start the other.
+With **Glasses**, the phone can't mute you, and the camera buttons are hidden. To mute, switch to **Phone**, then tap **Mute microphone**.
+
+You can't go live with Bower during a call, or start a call during a live session. Leave the call or end the live session first.
 
 ## If you can't join
 
-| Message | What to do |
+| Problem | What to do |
 | --- | --- |
-| **That call is full.** | The call has 12 people. Wait for someone to leave. |
-| **That call link has expired.** | Start a new call. |
-| **That call has ended.** | Start a new call, or join the workspace room. |
-| **You were removed from this call.** | Someone removed you. Ask them before you join again. |
-| **Bower can’t use the microphone. Allow it in Settings.** | Tap **Open Settings** and allow microphone access. The camera works the same way. |
-| **Calls aren’t turned on for this workspace.** | Calls aren't available in this workspace yet. |
+| The call is full | A call holds 12 people. Wait for someone to leave. |
+| The call has expired or ended | Start a new call, or join the workspace room. |
+| You were removed from the call | You can't join that call again until it ends. |
+| The camera or microphone is blocked | Allow access in your browser's site settings or, in the app, tap **Open Settings**. |
+| **Calls aren’t turned on for this workspace.** (app) | Calls aren't available in this workspace yet. |
 
 ## Related docs
 
