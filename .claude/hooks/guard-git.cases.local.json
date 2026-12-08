@@ -6,7 +6,7 @@
     "overrides: command -> allow|block, replacing that shared case's verdict (none today).",
     "shared_sha256: the hash of guard-git.cases.json as last copied; update it with each copy."
   ],
-  "shared_sha256": "b319a0797373387453b14cf9215f9bd687704ece536795fe2f4d8a76cd67a1f9",
+  "shared_sha256": "3254989427d10b9ed24973e30429cf671436e129fd2c9484e16dd979a2e81181",
   "scratch_files": [
     "docs.json",
     "index.mdx"
