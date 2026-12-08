@@ -13,106 +13,153 @@
     "tabs": [
       {
         "tab": "Guides",
-        "groups": [
+        "anchors": [
           {
-            "group": "Getting started",
-            "pages": [
-              "index",
-              "quickstart",
-              "getting-started/where-to-use-bower",
-              "getting-started/mobile",
-              "getting-started/install-pwa",
-              "trust-center/index"
+            "anchor": "Web",
+            "icon": "globe",
+            "groups": [
+              {
+                "group": "Getting started",
+                "pages": [
+                  "index",
+                  "quickstart",
+                  "getting-started/where-to-use-bower"
+                ]
+              },
+              {
+                "group": "How-to guides",
+                "pages": [
+                  "how-to/capture-and-find-it-later",
+                  "how-to/write-up-a-run"
+                ]
+              },
+              {
+                "group": "Capture",
+                "pages": [
+                  "capture/editor",
+                  "capture/batch-import",
+                  "capture/annotations-and-diagrams",
+                  "capture/version-history",
+                  "capture/ai-titles",
+                  "capture/keyboard-shortcuts"
+                ]
+              },
+              {
+                "group": "AI & Search",
+                "pages": [
+                  "ai-and-search/bower-ai-assistant",
+                  "ai-and-search/editing-notes-with-bower",
+                  "ai-and-search/personal-preferences",
+                  "ai-and-search/workspace-instructions",
+                  "ai-and-search/live-run-transcripts",
+                  "ai-and-search/visual-reference-sets",
+                  "ai-and-search/figures-and-diagrams",
+                  "ai-and-search/hybrid-search",
+                  "ai-and-search/command-palette",
+                  "ai-and-search/inferred-links",
+                  "ai-and-search/code-in-bower"
+                ]
+              },
+              {
+                "group": "Integrations",
+                "pages": [
+                  "integrations/connectors",
+                  "integrations/microsoft-admin-consent",
+                  "integrations/ai-app-access"
+                ]
+              },
+              {
+                "group": "Organisation",
+                "pages": [
+                  "organisation/workspace-items",
+                  "organisation/spreadsheets",
+                  "organisation/protocols",
+                  "organisation/protocol-menu-and-export",
+                  "organisation/electronic-signatures",
+                  "organisation/equipment",
+                  "organisation/tags",
+                  "organisation/linked-entities",
+                  "organisation/workspace-visualizer",
+                  "organisation/organising-workspace",
+                  "organisation/export",
+                  "organisation/sharing-artifacts"
+                ]
+              },
+              {
+                "group": "Workspaces & Account",
+                "pages": [
+                  "workspaces-and-account/create-workspace",
+                  "workspaces-and-account/invite-team-members",
+                  "workspaces-and-account/permissions-overview",
+                  "workspaces-and-account/photo-locations",
+                  "workspaces-and-account/switch-workspaces",
+                  "workspaces-and-account/delete-workspace",
+                  "workspaces-and-account/manage-account",
+                  "workspaces-and-account/billing",
+                  "workspaces-and-account/dark-mode",
+                  "workspaces-and-account/feedback"
+                ]
+              }
             ]
           },
           {
-            "group": "How-to guides",
-            "pages": [
-              "how-to/run-a-protocol-hands-free",
-              "how-to/capture-and-find-it-later",
-              "how-to/write-up-a-run"
+            "anchor": "Mobile app",
+            "icon": "mobile-screen",
+            "groups": [
+              {
+                "group": "Getting started",
+                "pages": [
+                  "getting-started/mobile",
+                  "mobile/permissions",
+                  "getting-started/install-pwa"
+                ]
+              },
+              {
+                "group": "Capture and Live",
+                "pages": [
+                  "capture/mobile-capture",
+                  "ai-and-search/live-agent-mode"
+                ]
+              },
+              {
+                "group": "Your workspace",
+                "pages": [
+                  "mobile/workspace",
+                  "mobile/chat"
+                ]
+              },
+              {
+                "group": "Settings and help",
+                "pages": [
+                  "mobile/settings",
+                  "mobile/troubleshooting"
+                ]
+              }
             ]
           },
           {
-            "group": "Bower Glasses",
-            "pages": [
-              "bower-glasses/overview",
-              "bower-glasses/set-up",
-              "bower-glasses/connectivity",
-              "bower-glasses/capture",
-              "bower-glasses/live-and-protocols",
-              "bower-glasses/troubleshooting",
-              "bower-glasses/other-glasses"
-            ]
-          },
-          {
-            "group": "Capture",
-            "pages": [
-              "capture/mobile-capture",
-              "capture/batch-import",
-              "capture/editor",
-              "capture/annotations-and-diagrams",
-              "capture/version-history",
-              "capture/keyboard-shortcuts"
-            ]
-          },
-          {
-            "group": "AI & Search",
-            "pages": [
-              "ai-and-search/bower-ai-assistant",
-              "ai-and-search/editing-notes-with-bower",
-              "ai-and-search/personal-preferences",
-              "ai-and-search/workspace-instructions",
-              "ai-and-search/live-agent-mode",
-              "ai-and-search/live-run-transcripts",
-              "ai-and-search/voice-commands-by-device",
-              "ai-and-search/visual-reference-sets",
-              "ai-and-search/figures-and-diagrams",
-              "ai-and-search/hybrid-search",
-              "ai-and-search/command-palette",
-              "ai-and-search/inferred-links",
-              "capture/ai-titles",
-              "ai-and-search/code-in-bower"
-            ]
-          },
-          {
-            "group": "Integrations",
-            "pages": [
-              "integrations/connectors",
-              "integrations/microsoft-admin-consent",
-              "integrations/ai-app-access"
-            ]
-          },
-          {
-            "group": "Organisation",
-            "pages": [
-              "organisation/workspace-items",
-              "organisation/spreadsheets",
-              "organisation/protocols",
-              "organisation/protocol-menu-and-export",
-              "organisation/electronic-signatures",
-              "organisation/equipment",
-              "organisation/tags",
-              "organisation/linked-entities",
-              "organisation/workspace-visualizer",
-              "organisation/organising-workspace",
-              "organisation/export",
-              "organisation/sharing-artifacts"
-            ]
-          },
-          {
-            "group": "Workspaces & Account",
-            "pages": [
-              "workspaces-and-account/create-workspace",
-              "workspaces-and-account/invite-team-members",
-              "workspaces-and-account/permissions-overview",
-              "workspaces-and-account/photo-locations",
-              "workspaces-and-account/switch-workspaces",
-              "workspaces-and-account/delete-workspace",
-              "workspaces-and-account/manage-account",
-              "workspaces-and-account/billing",
-              "workspaces-and-account/dark-mode",
-              "workspaces-and-account/feedback"
+            "anchor": "Glasses",
+            "icon": "glasses",
+            "groups": [
+              {
+                "group": "Bower Glasses",
+                "pages": [
+                  "bower-glasses/overview",
+                  "bower-glasses/set-up",
+                  "bower-glasses/connectivity",
+                  "bower-glasses/capture",
+                  "bower-glasses/live-and-protocols",
+                  "bower-glasses/troubleshooting",
+                  "bower-glasses/other-glasses"
+                ]
+              },
+              {
+                "group": "Hands-free work",
+                "pages": [
+                  "how-to/run-a-protocol-hands-free",
+                  "ai-and-search/voice-commands-by-device"
+                ]
+              }
             ]
           }
         ]
