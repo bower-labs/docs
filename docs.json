@@ -39,6 +39,7 @@
                   "capture/editor",
                   "capture/batch-import",
                   "capture/annotations-and-diagrams",
+                  "capture/viewing-attachments",
                   "capture/version-history",
                   "capture/ai-titles",
                   "capture/keyboard-shortcuts"
@@ -176,6 +177,7 @@
           {
             "group": "November 2026",
             "pages": [
+              "changelog/2026-11-27-new-photo-and-video-viewer",
               "changelog/2026-11-13-download-several-items-as-one-zip",
               "changelog/2026-11-11-memories-about-you"
             ]
