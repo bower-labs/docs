@@ -9,10 +9,10 @@ Add colleagues to your workspace so they can capture, search, and collaborate on
 
 <Steps>
   <Step title="Open the invite dialog">
-    Click your avatar in the bottom-left and choose **Invite team member**, or go to **Settings → Members** and click **Invite teammate**.
+    Click the workspace's logo at the top of the left rail and choose **Members and invites**, or go to **Settings → Members**. Click **Invite teammate**.
   </Step>
   <Step title="Enter the invitee's email and pick a role">
-    The email is what the invite is bound to — the recipient must sign in or sign up with that exact address to accept. Pick **Guest** (free, read-only) or **Paid member** (Admin or Member).
+    Only this address can accept the invite. Pick **Guest** (free, read-only) or **Paid member** (Admin or Member).
   </Step>
   <Step title="Bower emails the invitee">
     The email names you, the workspace and the role, and says when the invitation expires. Its **Join workspace** button opens the invite.
@@ -25,22 +25,20 @@ Add colleagues to your workspace so they can capture, search, and collaborate on
   </Step>
 </Steps>
 
-The link is the bearer token — anyone holding it can attempt to accept. But Bower enforces a **strict email match** at accept time: the verified account email must match the address the invite was created for. If it doesn't, the accept is refused with a clear "this invitation is for a different email address" message, and the invite stays open for the right person. A stale or forwarded link can't be redeemed by anyone else.
+Anyone can open the link, but only an account with the invited email can accept it. Anyone else sees "This invitation is for a different email address." and the invite stays open for the right person.
 
 Invite links, and the button in the email, expire after **30 days**. If a link expires, revoke it from **Settings → Members** and generate a new one.
 
 ## Roles
 
-Bower has four workspace roles. Three are **paid seats** that count toward your subscription; the fourth is a **free guest**, and guests are unlimited on every plan.
+Bower has four workspace roles. Three are **paid seats** that count toward your subscription; the fourth is a **free guest**, and guests are unlimited on every plan. See [plans and pricing](https://bowerlabs.ai/pricing) for what each plan includes.
 
 | Role | Billing class | What they can do |
 | --- | --- | --- |
 | **Owner** | Paid seat | Everything an Admin can do, plus transfer ownership. The Owner is the workspace's billing owner: invoices and billing emails go to them. Every workspace has exactly one Owner, starting with the person who created it. Ownership moves only through [Transfer ownership](/workspaces-and-account/manage-account#transfer-workspace-ownership), to any Admin or Member. |
 | **Admin** | Paid seat | Everything a Member can do, plus invite and remove members, change member roles, edit workspace settings, manage billing, and manage [workspace instructions](/ai-and-search/workspace-instructions). |
 | **Member** | Paid seat | Capture, view, edit, and search all notes, protocols, and collections in the workspace. The default for invited collaborators. |
-| **Guest** | Free | Read-only across the workspace, no seat cost. Unlimited on every plan. Right for external collaborators, supervisors, and stakeholders who need visibility but don't warrant a paid seat. |
-
-A workspace must always have at least one Admin or Owner — Bower will block the last admin/owner from being downgraded or removed.
+| **Guest** | Free | Read-only across the workspace. Right for external collaborators, supervisors, and stakeholders who need visibility but don't warrant a paid seat. |
 
 ### Can Bower Support invite people to my workspace?
 
@@ -48,21 +46,9 @@ No. Members marked **Bower Support** in the member list are Bower staff helping 
 
 The one exception is a workspace Bower set up for you, while Bower still owns it: Bower Support can invite your team, change roles and remove members until it hands ownership to you.
 
-### Guests are free and unlimited
-
-Guests never consume a paid seat, and there is no limit on how many a workspace
-can have, on any plan. Invite as many read-only collaborators as the work needs.
-
-See [plans and pricing](https://bowerlabs.ai/pricing) for what each plan includes.
-
 ### Switching between Paid and Guest means remove and re-invite
 
-Changing a guest into a paid member (or a paid member back to a guest) is a **billing-class change**, not a role flip. There's no in-place toggle for it — admins must **remove** the user and **re-invite** them in the new class. This is deliberate:
-
-- Promoting a guest to paid is a Stripe-billable event that needs an explicit seat purchase, including a prorated-charge preview.
-- Demoting a paid member to guest is a cancellation that should be a conscious decision (and may need a seat release).
-
-Within the paid class, you can change roles freely between Member and Admin. Owner isn't in the role list: the Owner changes only through [Transfer ownership](/workspaces-and-account/manage-account#transfer-workspace-ownership).
+Changing a guest into a paid member, or a paid member back to a guest, is a **billing-class change**, not a role flip. There's no in-place toggle: an admin **removes** the person and **re-invites** them in the new class. Promoting a guest buys a seat, with a preview of the prorated charge, and demoting a member gives one up, so each is a deliberate step.
 
 ## Pending invites
 
@@ -74,20 +60,20 @@ Open **Settings → Members** to see invites that haven't been accepted yet. Fro
 
 ## What each role can see
 
-Everyone in a workspace — including Guests — can see content that's set to **Anyone in this workspace** privacy mode (the default). Two layers of access control then filter what individual people see beyond that:
+Everyone in a workspace, Guests included, can see content that's set to **Anyone in this workspace** privacy mode (the default). Two layers of access control then filter what individual people see beyond that:
 
-- **Workspace role** — Guests are read-only across the board; Members, Admins, and Owners can edit at their role's level.
-- **Per-entity privacy** — any note or collection can be restricted to **Only specific people** or **Just me**. Restricted content is hidden from anyone not on the list, regardless of workspace role.
+- **Workspace role.** Guests are read-only across the board; Members, Admins, and Owners can edit at their role's level.
+- **Per-entity privacy.** Any note or collection can be restricted to **Only specific people** or **Just me**. Restricted content is hidden from anyone not on the list, regardless of workspace role.
 
 See [Workspace permissions overview](/workspaces-and-account/permissions-overview) for how the two layers combine, and [Sharing notes and collections](/organisation/sharing-artifacts) for the Share dialog.
 
-Members and Guests cannot see notes or collections in your other workspaces — workspaces are fully isolated from each other.
+Members and Guests cannot see notes or collections in your other workspaces: workspaces are fully isolated from each other.
 
 ## Changing a member's role
 
 Admins and Owners can change a paid member's role from **Settings → Members**. Click the role next to a member's name and pick **Admin** or **Member**. To make someone the Owner, the Owner uses **Transfer ownership** on the same page.
 
-Guest is not in this menu — see the [Switching between Paid and Guest](#switching-between-paid-and-guest-means-remove-and-re-invite) note above.
+Guest is not in this menu: see [Switching between Paid and Guest](#switching-between-paid-and-guest-means-remove-and-re-invite).
 
 A workspace must always have at least one Admin or Owner. If a change would leave the workspace without one, Bower blocks it.
 
