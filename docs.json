@@ -325,16 +325,7 @@
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Bower App",
-          "href": "https://app.bowerlabs.ai",
-          "icon": "flask"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
     "light": "/logo/logo-lockup.svg",
