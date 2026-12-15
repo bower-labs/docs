@@ -19,7 +19,7 @@ Separately, **HIPAA** protections require a signed Business Associate Agreement 
 
 | Service | Purpose | Data processed | Location |
 |---------|---------|---------------|----------|
-| [Google Cloud Platform](https://cloud.google.com/terms/cloud-privacy-notice) | Infrastructure, database, file storage, async job processing | All user data, files, database records | US (us-central1) |
+| [Google Cloud Platform](https://cloud.google.com/terms/cloud-privacy-notice) | Infrastructure, database, file storage, async job processing | All user data, files, database records | US (us-central1; files and backups in the US multi-region) |
 | [Firebase Authentication](https://firebase.google.com/support/privacy) | User authentication (email/password, Google OAuth) | Email addresses, authentication tokens | US |
 | [Cloudflare Turnstile](https://www.cloudflare.com/privacypolicy/) ([Turnstile Privacy Addendum](https://www.cloudflare.com/turnstile-privacy-policy/)) | Bot protection during sign-up | IP addresses, browser fingerprint data | Global (edge) |
 
@@ -124,7 +124,14 @@ These are public scholarly registries and biology databases handling public iden
 
 ## Data residency
 
-All primary data (database, files, backups) is stored in Google Cloud's **us-central1** region (Iowa, USA). AI processing may occur in the provider's default region as listed above.
+All primary data is stored on Google Cloud in the **United States**:
+
+- **Database and application servers:** the `us-central1` region (Iowa, USA).
+- **Uploaded files, database backups and product usage data:** Google Cloud's US multi-region, which keeps them in data centers inside the United States.
+- **Service logs**, which can include IP addresses and account identifiers: Google Cloud Logging's global location, so Google may store them outside the US.
+- **Logs of who accessed our file storage, and our compliance audit reports:** Google Cloud in Australia (`australia-southeast1`, Sydney).
+
+AI processing may occur in the provider's default region as listed above. Some newer Google AI models run on Google's global endpoint, which can serve a request from a region outside the US while your workspace content stays stored in the US.
 
 ## Changes to this list
 
