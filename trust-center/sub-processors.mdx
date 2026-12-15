@@ -128,7 +128,7 @@ All primary data is stored on Google Cloud in the **United States**:
 
 - **Database and application servers:** the `us-central1` region (Iowa, USA).
 - **Uploaded files, database backups and product usage data:** Google Cloud's US multi-region, which keeps them in data centers inside the United States.
-- **Service logs**, which can include IP addresses and account identifiers: Google Cloud Logging's global location, so Google may store them outside the US.
+- **Service and audit logs**, which can include IP addresses and account identifiers: Google Cloud Logging's global location, so Google may store them outside the US.
 - **Logs of who accessed our file storage, and our compliance audit reports:** Google Cloud in Australia (`australia-southeast1`, Sydney).
 
 AI processing may occur in the provider's default region as listed above. Some newer Google AI models run on Google's global endpoint, which can serve a request from a region outside the US while your workspace content stays stored in the US.
