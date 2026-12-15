@@ -14,7 +14,7 @@ There are two kinds of commands:
 
 Voice commands are off until you turn them on during [setup](/bower-glasses/set-up). They work while the Bower app is open on your phone, not while it's in the background.
 
-{/* VOICE_COMMANDS:glassesIdle START sha256=80f0fbc296892ffa1d3565c2906f695cb46e5d5669b7ff8d68ea2b24d520ad08 (generated in bower-labs/bower by pnpm docs:voice:generate; do not edit) */}
+{/* VOICE_COMMANDS:glassesIdle START sha256=79c09d456678b4f41a2152a6f769bdcd0a5181b8a25c7e503892c7ba9419d28d (generated in bower-labs/bower by pnpm docs:voice:generate; do not edit) */}
 | Say | What happens |
 | --- | --- |
 | *"Take a photo"* · *"Take a picture"* · *"Take a snapshot"* | Takes a photo. |
@@ -23,7 +23,7 @@ Voice commands are off until you turn them on during [setup](/bower-glasses/set-
 | *"Take a voice note"* · *"Start voice memo"* | Starts an audio recording. |
 | *"Stop the note"* · *"Stop voice memo"* | Stops and saves the audio recording. |
 | *"Go live"* · *"Start live"* | Starts a [live session](/bower-glasses/live-and-protocols). |
-| *"Hey Bower"*, then your question | Bower answers out loud in a background conversation, which ends after 3 minutes without activity. |
+| *"Hey Bower"*, then your question | Bower answers out loud in a background conversation, which ends after 3 minutes without activity, or 20 minutes during a protocol run. |
 {/* VOICE_COMMANDS:glassesIdle END */}
 
 While a voice note records, only the stop phrases count, so you can say anything else into it.
@@ -46,7 +46,7 @@ Hearing **"Bower"** on its own is enough to start a *"Hey Bower"* conversation, 
 
 These work in the Bower app, in your phone's browser, and on Bower Glasses.
 
-{/* VOICE_COMMANDS:live START sha256=4fe2d58e11b2626d3cc72654608667bfe9275d0fe21905b27cabf65f3343f121 (generated in bower-labs/bower by pnpm docs:voice:generate; do not edit) */}
+{/* VOICE_COMMANDS:live START sha256=d0f06cb10a6833df6d59445ed5c010eda6fea4b0c9047ea735c1ccdc5075e668 (generated in bower-labs/bower by pnpm docs:voice:generate; do not edit) */}
 | Say | What happens |
 | --- | --- |
 | *"Take a photo"* · *"Take a snapshot"* | Saves what the camera sees. |
@@ -57,7 +57,7 @@ These work in the Bower app, in your phone's browser, and on Bower Glasses.
 | *"Show me the gel from last week"* | Shows it on your phone. |
 | *"Pause"* · *"Play"* · *"Close it"* | In the Bower app, pauses or plays a video Bower is showing you, or closes the photo or video. While a video is up, "Pause", "Play" and "Resume" control the video. |
 | *"Let me know when the gel turns pink"* | Sets a [visual watcher](/ai-and-search/live-agent-mode#visual-watchers). |
-| *"Bower, standby"* · *"Go to sleep"* · *"Goodbye Bower"* (Bower app and Bower Glasses) | Puts Bower in standby. The session ends after 2 minutes in standby. |
+| *"Bower, standby"* · *"Go to sleep"* · *"Goodbye Bower"* (Bower app and Bower Glasses) | Puts Bower in standby. The session ends after 2 minutes in standby. If the app listens for the wake word itself, standby lasts 30 minutes on the phone, and on Bower Glasses until you end the session or charge the glasses. |
 | *"Hey Bower"* · *"Wake up"* (Bower app and Bower Glasses) | Wakes Bower from standby. |
 {/* VOICE_COMMANDS:live END */}
 
@@ -75,7 +75,7 @@ On Bower Glasses, the outside-a-session commands are off during a live session, 
 | *"Thank you"* · *"That's all"* | In wake word mode, ends the follow-up and puts Bower on standby straight away. |
 {/* VOICE_COMMANDS:browserStandby END */}
 
-The standby phrases work in the Bower app, on Bower Glasses and in your phone's browser. Waking on *"Bower"* alone, and *"Thank you"* or *"That's all"* to end a follow-up, work in your phone's browser; in the app and on the glasses, say *"Hey Bower"* or *"Wake up"*. A standby phrase works as a short command, not inside a longer sentence.
+The standby phrases, and waking with *"Bower"* after a pause or *"Hey Bower"*, work in the Bower app, on Bower Glasses and in your phone's browser. A standby phrase works as a short command, not inside a longer sentence.
 
 ## Running a protocol
 
