@@ -80,8 +80,28 @@ Bower cannot run R. There is no R interpreter anywhere in Bower.
 
 Ask it to run an R script and it will say so, then offer the two things that
 actually exist: write the script out so you can run it yourself in RStudio, or
-do the equivalent analysis in Python and label it clearly as Python. It will not
-run something else and hand you the number as though it came from your code.
+do the equivalent analysis in Python. When a reply gives results from Python
+Bower ran in place of your program, it says they come from its own Python
+translation, not from your code, and names where the two may differ. It will
+not run something else and hand you the number as though it came from your
+code.
+
+Code Bower writes for a program it cannot run, such as R, SAS or OxCal, is a
+draft. Bower says it is untested, lists the assumptions it made for you to check
+against your setup (for a radiocarbon model, the calibration curve, the BC/AD
+sign convention and the outlier options), and doesn't state what the code would
+output.
+
+When you send code in a language Bower can't run and the reply states figures
+for it, Bower ends the reply with this note, naming your language:
+
+> **Note:** R code can't run here, so none of these figures are output of your R
+> code. They come from a Python version of it, or were worked out without running
+> code. Run your code to confirm them before relying on them.
+
+When Bower interprets your results, it checks the interpretation against your
+own values and names any value that contradicts it. It doesn't call a
+statistical result proof, and names other explanations instead.
 
 This is deliberate. A result that came from a quiet translation of your analysis
 is worse than no result, because you have no way to tell it apart from the real
