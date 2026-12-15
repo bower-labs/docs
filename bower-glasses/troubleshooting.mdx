@@ -34,6 +34,10 @@ Check the status under **Phone link** on the **Devices** tab. [Linking to your p
 
 Your glasses turn their network off after about two minutes with nothing happening. Check that **Stay linked** is ticked under **Phone link**. On Android, the link also drops in the background and comes back when you open Bower. See [Staying linked, sleep and the background](/bower-glasses/connectivity#staying-linked-sleep-and-the-background).
 
+## The glasses disconnect from Bluetooth
+
+Keep them close to your phone. Bower reconnects glasses that drop off Bluetooth by itself; if they don't come back, tap them on the **Devices** tab. What a live session does meanwhile is in [Staying linked, sleep and the background](/bower-glasses/connectivity#staying-linked-sleep-and-the-background).
+
 ## My iPhone has no internet while linked
 
 While linked, an iPhone uses mobile data, because its Wi-Fi is the glasses' network. With mobile data off or no SIM, choose **Cloud**, or untick **Stay linked** while you need your Wi-Fi. See [What Phone link uses on your phone](/bower-glasses/connectivity#what-phone-link-uses-on-your-phone).
@@ -58,6 +62,7 @@ If you see a message that your glasses and phone are on different Wi-Fi networks
 - **"Photo capture timed out"**: the glasses didn't confirm the photo in time. Check they're linked or on Wi-Fi and try again.
 - **"Video transfer timed out"**: keep the glasses linked or on Wi-Fi until saving finishes, and try a shorter clip.
 - **"Photo saved on glasses"** or **"Video saved on glasses"**: the capture is still stored on the glasses, but it didn't reach your phone or Bower. Bring it over from [Glasses storage](/bower-glasses/connectivity#glasses-storage).
+- **"Still on your glasses, not synced. Save it from Glasses storage in the Bower app"**, on a protocol run's record: a photo or video from the run still hadn't reached Bower a day after it was taken. Bring it over from [Glasses storage](/bower-glasses/connectivity#glasses-storage).
 - **"Glasses disconnected"**: reconnect from the **Devices** tab. A recording that was running ends at the point the glasses disconnected.
 
 ## Captures are waiting to upload
@@ -89,6 +94,10 @@ During a live session, the glasses' voice commands are off and Bower's live agen
 | **Live connection timed out. Try again.** | Check your phone's connection and start again. |
 
 If a session ends after a few minutes with no activity, that was a *"Hey Bower"* conversation timing out. Start it again with a [voice command](/ai-and-search/voice-commands-by-device#bower-glasses-outside-a-live-session).
+
+## Live says Slow connection
+
+**Slow connection** means Bower may hear you late. While your glasses are linked to your phone, Live uses your phone's internet. If that is too slow for Live from the start of the session, Bower plays a chime and the live screen says "This phone's internet is too slow for Live right now. Bower is hearing you late and isn't getting video. Move to a stronger signal. If it stays slow, end Live and start again in a minute." The message goes once the connection catches up.
 
 ## A firmware update failed
 
