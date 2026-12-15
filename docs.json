@@ -144,10 +144,16 @@
             "icon": "glasses",
             "groups": [
               {
-                "group": "Bower Glasses",
+                "group": "Getting started",
                 "pages": [
                   "bower-glasses/overview",
                   "bower-glasses/set-up",
+                  "bower-glasses/update"
+                ]
+              },
+              {
+                "group": "Bower Glasses",
+                "pages": [
                   "bower-glasses/connectivity",
                   "bower-glasses/capture",
                   "bower-glasses/live-and-protocols",
