@@ -41,13 +41,13 @@ Today that right covers operational telemetry that is de-identified by construct
 
 ## Where does my data go in transit?
 
-Every call to an AI provider is made **server-to-server from Bower's backend over TLS**. Your browser or device never talks to an AI provider directly. Your stored data stays in the US (us-central1), and speech-to-text and live voice mode run there too. The newest Gemini text and vision models are served from Google's **global endpoint**, which may process a request in another region while it is in flight; the request still stays inside the Vertex AI BAA boundary.
+Every call to an AI provider is made **server-to-server from Bower's backend over TLS**. Your browser or device never talks to an AI provider directly. Our main stores for your workspace content are in the US (the database in us-central1, files and backups in the US multi-region; some logs are kept elsewhere, see [Data residency](/trust-center/sub-processors#data-residency)), and speech-to-text and live voice mode run in us-central1. The newest Gemini text and vision models are served from Google's **global endpoint**, which may process a request in another region while it is in flight; the request still stays inside the Vertex AI BAA boundary.
 
 ## Where is my data stored?
 
 Two different things, kept separate:
 
-- **Your research data** (notes, files, transcripts, embeddings) is stored in **Bower's database and file storage** in Google Cloud's `us-central1` region (Iowa, USA). It stays there until you delete it. See [Data privacy](/trust-center/data-privacy) for retention and deletion.
+- **Your research data** (notes, files, transcripts, embeddings) is stored in **Bower's database and file storage** on Google Cloud in the US: the database in the `us-central1` region (Iowa, USA), and files in the US multi-region. It stays there until you delete it. See [Data privacy](/trust-center/data-privacy) for retention and deletion.
 - **The AI providers** receive your content only to produce a result:
   - **Google Vertex AI**: never used for training. Google keeps a little for short, fixed periods:
     - a prompt its automated abuse checks flag, up to 90 days, which authorized Google staff may review;
