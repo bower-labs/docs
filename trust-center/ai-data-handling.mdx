@@ -41,7 +41,7 @@ Today that right covers operational telemetry that is de-identified by construct
 
 ## Where does my data go in transit?
 
-Every call to an AI provider is made **server-to-server from Bower's backend over TLS**. Your browser or device never talks to an AI provider directly. We store your workspace content in the US (the database in us-central1, files and backups in the US multi-region; see [Data residency](/trust-center/sub-processors#data-residency) for logs), and speech-to-text and live voice mode run in us-central1. The newest Gemini text and vision models are served from Google's **global endpoint**, which may process a request in another region while it is in flight; the request still stays inside the Vertex AI BAA boundary.
+Every call to an AI provider is made **server-to-server from Bower's backend over TLS**. Your browser or device never talks to an AI provider directly. Our main stores for your workspace content are in the US (the database in us-central1, files and backups in the US multi-region; some logs are kept elsewhere, see [Data residency](/trust-center/sub-processors#data-residency)), and speech-to-text and live voice mode run in us-central1. The newest Gemini text and vision models are served from Google's **global endpoint**, which may process a request in another region while it is in flight; the request still stays inside the Vertex AI BAA boundary.
 
 ## Where is my data stored?
 
