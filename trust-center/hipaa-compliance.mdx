@@ -31,12 +31,13 @@ The following features run entirely on Google (Vertex AI, BAA-covered) and remai
 
 ### What is not available in Restricted mode
 
-Each of these sends content to a third party that has not signed a BAA, so the workspace blocks it. The restriction is per workspace, not per user: a colleague in a different workspace is unaffected.
+Most of these send content to a third party that has not signed a BAA, so the workspace blocks them. The restriction is per workspace, not per user: a colleague in a different workspace is unaffected.
 
 | Capability | What happens in Restricted mode |
 | --- | --- |
 | **Connectors** (Google Drive, Notion, OneNote, and the rest) | Unavailable. Connecting an account and importing from one are both blocked. |
 | **AI app access** (connecting Bower to Claude, ChatGPT, or another AI app) | Blocked. Those apps reach Bower through a gateway that is not BAA-covered. |
+| **[Calls](/workspaces-and-account/calls)** | Unavailable. LiveKit, which carries calls, has signed a BAA with us, but calls are not yet offered in Restricted mode. |
 | **Share links** | Cannot be created. Links made before Restricted mode was enabled are not removed automatically; review them yourself. |
 | **Literature and citation lookups in Bower** (OpenAlex, Crossref, Semantic Scholar, arXiv, Europe PMC, Unpaywall, ORCID) | Unavailable. Searching them would send your query to a public scholarly API. |
 | **Web search and opening web links in Bower** (in chat, in live agent mode, when Bower writes a note from a web page, and the instrument lookup and manual search for [equipment](/organisation/equipment)) | Unavailable. A search would send your question to the open web, and opening a link would send a request to whatever site it names. Bower says so and answers from your workspace instead. |
