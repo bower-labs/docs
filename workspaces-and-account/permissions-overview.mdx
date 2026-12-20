@@ -3,8 +3,6 @@ title: "Workspace permissions overview"
 description: "How Bower decides who can read, edit, and manage what — workspace roles, per-entity privacy, and how they fit together."
 ---
 
-Bower has two layers of permissions, and they fit together in a specific way. This page covers both layers and how they interact, so you know exactly what each role can and can't do.
-
 ## The two layers
 
 **Workspace roles** decide what someone can do **across** the workspace — invite people, change billing, manage settings, edit content in general. Every workspace member has exactly one role.
@@ -66,7 +64,7 @@ There are three modes:
 |---|---|---|
 | **Anyone in this workspace** *(default)* | all members and guests | Owners / Admins / Members; guests never edit |
 | **Only specific people** | listed people + workspace Owner | listed people with Edit permission |
-| **Just me** | the creator + anyone explicitly on the list | the creator + listed people with Edit |
+| **Just me** | the creator only | the creator only |
 
 For the full Share dialog walkthrough, see [Sharing notes and collections](/organisation/sharing-artifacts).
 
@@ -75,14 +73,14 @@ For the full Share dialog walkthrough, see [Sharing notes and collections](/orga
 When someone tries to read a note, Bower checks **both** layers and returns the most restrictive answer:
 
 * **Workspace role** decides if they can read content **at all**. Guests can read but not edit; non-members can't read anything.
-* **Entity privacy** decides if they can read **this specific** note. A note in **Only specific people** mode is invisible to anyone not on the list (or who isn't the creator or workspace Owner). A note in **Just me** mode is invisible to anyone except the creator and people the creator has explicitly added.
+* **Entity privacy** decides if they can read **this specific** note. A note in **Only specific people** mode is invisible to anyone not on the list (or who isn't the creator or workspace Owner). A note in **Just me** mode is invisible to everyone but its creator.
 
 Examples:
 
 * Workspace Member opens a default-public note → reads it (workspace role allows, entity is open).
-* Workspace Member opens a **Only specific people** note they're not on → 404. They don't get to know it exists.
-* Workspace Owner opens a **Only specific people** note → reads it (Owner has admin oversight in this mode).
-* Workspace Owner opens a **Just me** note someone else created → 404. Owner has no oversight on Just-me content.
+* Workspace Member opens an **Only specific people** note they're not on → sees the [restricted content page](#content-you-cannot-open), not the note.
+* Workspace Owner opens an **Only specific people** note → reads it (Owner has admin oversight in this mode).
+* Workspace Owner opens a **Just me** note someone else created → can't read it. Owner has no oversight on Just-me content.
 * Workspace Guest opens a default-public note → reads it (the role can read, entity is open). They cannot edit (read-only role blocks).
 
 ### Special people: creator and Owner
@@ -102,7 +100,7 @@ If someone is removed from a workspace, or deletes their Bower account, the **Ju
 
 The change is recorded in the workspace's activity history.
 
-## Restricted content the user can't see
+## Content you cannot open
 
 When a workspace member follows a direct link to a note or collection they don't have access to, Bower shows a calm splash page that:
 
@@ -112,19 +110,18 @@ When a workspace member follows a direct link to a note or collection they don't
 
 In a workspace with [Restricted mode](/trust-center/hipaa-compliance) turned on, the page shows the owner's name but not their email or the note's title, since a title can hold patient details. Instead of the email, an **Ask in workspace chat** button opens Bower chat so you can ask there.
 
-This is intentionally Notion-style: not an alarming "Access denied" but a polite handoff to the human who can grant access. If the entity actually doesn't exist (or belongs to another workspace), Bower returns a generic "not found" instead — it never confirms the existence of an entity to someone outside the workspace.
+If the note doesn't exist, or belongs to another workspace, Bower shows a plain "not found" instead, so it never confirms that something exists to someone outside the workspace.
 
 ## Compliance: disable "Just me" for the whole workspace
 
-For regulated industries (HIPAA, IRB-governed research, audit-everything environments), the workspace Owner can disable **Just me** mode entirely.
+For regulated work (HIPAA, IRB-governed research), **Just me** can be turned off for a whole workspace. There is no setting for it in the app: the workspace Owner asks us at [hello@bowerlabs.ai](mailto:hello@bowerlabs.ai).
 
 When **Just me** is disabled in the workspace:
 
-* Users clicking "Just me" in the Share dialog get a **Only specific people** entity with themselves on the list (workspace Owner still has access).
-* The auto-demotion from **Only specific people** back to **Just me** doesn't fire when the last collaborator is removed.
-* The behavior falls back to the previous Bower model — every entity is readable by the workspace Owner.
+* Choosing **Just me** in the Share dialog makes the item **Only specific people** with only you on the list, so the workspace Owner can read it.
+* Removing the last person from an **Only specific people** item no longer turns it back into **Just me**.
 
-This is opt-out: by default, **Just me** is allowed in every workspace. Workspace Owners turn it off via workspace settings when their compliance posture demands it.
+By default, **Just me** is allowed in every workspace.
 
 ## Audit log
 
@@ -135,17 +132,17 @@ Every privacy-mode change and access-list change is recorded in the audit log:
 * When it happened.
 * What entity it affected.
 
-Audit log entries reference user IDs only — they do **not** include emails, names, or content snippets. The entity title is captured (admin needs to see what was changed). The content body is never logged.
+Entries record the item's title but never its content, and name people by ID, not by email or name.
 
 ## Frequently asked
 
 **Can a workspace Member create a Just-me entity?**
 
-Yes. Any member of a workspace can create a note or collection and mark it Just me. The creator is the one who controls who else (if anyone) gets access.
+Yes. Anyone who can create content in a workspace can mark it **Just me**.
 
 **What happens to my Just-me notes when I leave a workspace?**
 
-For now, they remain in the database as orphans — no one has access (not even the workspace Owner). Admin take-ownership tooling is coming in a future release. If you want to keep your work after leaving, share or export it before you go.
+They are handed to the workspace Owner. See [When the creator leaves the workspace](#when-the-creator-leaves-the-workspace). To keep a copy of your work, export it before you go.
 
 **Does the workspace Owner know I have Just-me notes?**
 
@@ -157,7 +154,7 @@ When you add anyone, the note is no longer Just me — Bower auto-promotes it to
 
 **Can I lock the workspace Owner out of even **Only specific people** entities?**
 
-No. The Owner always has access on Workspace-mode and Only-specific-people entities. They lose access only on **Just me** entities. This separation matches Notion's model and reflects the practical reality that Owners need oversight of team work but shouldn't peek into individual private notes.
+No. The Owner can always read **Anyone in this workspace** and **Only specific people** items, and only **Just me** items are closed to them.
 
 **Can the access list be inherited?**
 
