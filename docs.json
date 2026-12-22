@@ -98,6 +98,7 @@
                   "workspaces-and-account/calls",
                   "workspaces-and-account/delete-workspace",
                   "workspaces-and-account/manage-account",
+                  "workspaces-and-account/two-step-verification",
                   "workspaces-and-account/billing",
                   "workspaces-and-account/dark-mode",
                   "workspaces-and-account/feedback"

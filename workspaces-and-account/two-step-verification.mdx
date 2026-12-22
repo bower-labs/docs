@@ -1,0 +1,66 @@
+---
+title: "Two-step verification"
+description: "Turn on two-step verification with an authenticator app, save your recovery codes, and sign in if you lose your phone."
+---
+
+With two-step verification on, signing in to Bower takes two things: your usual sign-in, and a 6-digit code from an app on your phone. Someone who has your password still can't get in.
+
+## What you need
+
+An authenticator app on your phone. [Google Authenticator](https://support.google.com/accounts/answer/1066447) and [Microsoft Authenticator](https://www.microsoft.com/security/mobile-authenticator-app) both work.
+
+Bower doesn't send sign-in codes by text message.
+
+## Turn on two-step verification
+
+<Steps>
+  <Step title="Go to Settings > Security">
+    Find **Two-step verification** and click **Turn on**.
+  </Step>
+  <Step title="Confirm your email">
+    Click **Email me a code**, then type the 6-digit code from the email. It works for 10 minutes.
+  </Step>
+  <Step title="Scan the QR code">
+    In your authenticator app, add an account and scan the QR code. If you can't scan it, type the key shown under it into the app.
+  </Step>
+  <Step title="Type the code from the app">
+    Type the 6-digit code your app shows for Bower and click **Turn on**.
+  </Step>
+  <Step title="Save your recovery codes">
+    Bower shows 10 recovery codes. Click **Download** or **Print**, tick **I saved these codes**, then click **Done**.
+  </Step>
+</Steps>
+
+You stay signed in on the browser you used. Every other device is signed out, and asks for a code the next time you sign in there.
+
+## Recovery codes
+
+A recovery code signs you in when you don't have your phone. Each one works once.
+
+<Warning>
+Bower shows your recovery codes only once. Keep them somewhere safe, not with your password.
+</Warning>
+
+To replace them, go to **Settings > Security > Two-step verification** and click **Get new codes**. Your old codes stop working.
+
+## If you lose your phone
+
+Sign in as usual, and use a recovery code when Bower asks for the code from your app. Then go to **Settings > Security**, remove the old app, and turn two-step verification on again with your new phone.
+
+If you have no phone and no recovery codes, email [hello@bowerlabs.ai](mailto:hello@bowerlabs.ai).
+
+## Turn off two-step verification
+
+Go to **Settings > Security > Two-step verification** and remove the authenticator app. Bower asks for a code first. Your recovery codes stop working, and your other devices are signed out.
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="The code from my app doesn't work">
+    Wait for the next code and try that one. Codes depend on the time, so check that your phone sets its clock automatically. During setup, you can also click **Get a new QR code** and scan again.
+  </Accordion>
+
+  <Accordion title="The email with the code didn't arrive">
+    Check your spam folder, then click **Send a new code**. You can ask for 3 codes an hour, and only the newest one works.
+  </Accordion>
+</AccordionGroup>
