@@ -1,13 +1,13 @@
 ---
 title: "Live transcripts: save the spoken conversation of Live sessions and protocol runs"
-description: "Bower can save what you and Bower say in Live as transcript notes: one for each Live session, private to you, and one for each protocol run. On by default; a workspace admin or owner can turn it off."
+description: "Bower can save what you and Bower say in Live as transcript notes: one for each Live session, private to you, and one for each protocol run, with each line naming who spoke. On by default; a workspace admin or owner can turn it off."
 sidebarTitle: "Live transcripts"
 ---
 
 Bower can save the spoken conversation in [Live](/ai-and-search/live-agent-mode) as transcript notes: what you said and what Bower said. It works in the Bower app, in your phone's browser, and on Bower Glasses through the Bower app. Two kinds of transcript are saved:
 
-- **A Live session transcript**: what you and Bower said in one Live session outside protocol runs, with a line for each run that links to it. Private to you.
-- **A run transcript**: the conversation during one [protocol run](/ai-and-search/live-agent-mode#execution-mode-running-a-protocol), saved on the run.
+- **A Live session transcript**: what you and Bower said in one Live session outside protocol runs, with a line for each run that links to it. Private to you. A session spent only on a protocol run saves none.
+- **A run transcript**: the conversation during one [protocol run](/ai-and-search/live-agent-mode#execution-mode-running-a-protocol), from every Live session and every person that worked on it, saved on the run.
 
 ## How do I turn Live transcripts on or off?
 
@@ -26,6 +26,20 @@ Members see the setting but can't change it. See [workspace roles](/workspaces-a
 
 A Live session transcript starts with the session. A run transcript starts once the protocol run starts; the sentence that asks Bower to start the run isn't in the run transcript, but it is in the Live session transcript.
 
+## Who said each line?
+
+Each line starts with the name of the person who said it, such as **Sam Lee:**, and Bower's lines start with **Bower:**. The name is the person whose phone or glasses heard the line. Bower doesn't recognize voices, so if two people talk into one phone, both are written under that phone's owner.
+
+Lines saved before Bower named each speaker are written under the person who started the run.
+
+## Can colleagues add to the same run transcript?
+
+Yes. Everyone who can pick the run up, the person who started it or a member who can open its protocol, adds their lines to the run's one transcript under their own name. A paused run keeps adding to the same transcript when it's resumed, from any device.
+
+Each Live session's lines stay together, and sessions follow the order they started in. So two people talking at the same time read as two blocks, one under each name.
+
+If a colleague can't edit the run's transcript note, for example because it's shared with only some people, their lines are saved in their own Live session transcript instead.
+
 ## How do I pause a transcript?
 
 Use the **Transcript** switch, which reads **On** or **Off**:
@@ -41,15 +55,19 @@ In the Bower app, a small document icon after the run clock shows that the trans
 
 ## Where do I find a Live session transcript?
 
-In the session's collection inside **Live sessions**, as a note titled with the collection's name followed by **· Transcript**, such as **Live session · Transcript**. When Bower can't file it there, it's saved at the top of the workspace; see [when that happens](/ai-and-search/live-agent-mode#when-are-live-notes-saved-at-the-top-of-the-workspace).
+In the session's collection inside **Live sessions**. The collection is named for when the session started, in your time zone, such as **Live session · 14 Dec 14:37 AEDT**, and the transcript is a note titled with the collection's name followed by **· Transcript**. When Bower can't file it there, it's saved at the top of the workspace; see [when that happens](/ai-and-search/live-agent-mode#when-are-live-notes-saved-at-the-top-of-the-workspace).
 
 A protocol run inside the session appears in the session transcript as one line, such as **Protocol run: Buffer prep · Run 5 · 12 min · View run**. The run's own lines are in its run transcript, and **View run** opens the run.
 
-## Where do I find a run's transcript?
+## Where do I find the transcript of a run?
 
-On the [run record](/organisation/protocols#what-is-on-a-run-record), the **Summary** panel shows **Transcript: View transcript**. If the run has no transcript, the row reads **Not saved**. Either way, the info icon beside it explains that transcripts can be paused during a Live session or turned off for the workspace in settings. The transcript is a note titled with the protocol, version and run, such as **Buffer prep · Version 2 · Run 5 · Transcript**. It appears in workspace search like any other note.
+On the [run record](/organisation/protocols#what-is-on-a-run-record), the **Summary** panel shows **Transcript: View transcript**. If the run has no transcript, the row reads **Not saved**. While Bower is still adding the latest lines, it shows **Transcript catching up**. Either way, the info icon beside it explains that transcripts can be paused during a Live session or turned off for the workspace in settings. The transcript is a note titled with the protocol, version and run, such as **Buffer prep · Version 2 · Run 5 · Transcript**. It appears in workspace search like any other note.
 
-When you ran the protocol in a Live session that saved a transcript, the **Summary** also shows **Live session: View** once the run or the session has ended, which opens that session's transcript. A run that spanned several sessions lists them as **Session 1**, **Session 2**, oldest first. You see only the session transcripts you can open.
+The **Summary** also lists the Live sessions the run happened in, oldest first, under **Live session** (or **Live sessions** when there are several):
+
+- Who spoke in the session, named the same way as the transcript lines.
+- When the session talked in this run, such as **Talked Dec 15, 15:41 to 15:42**. That's the time it spent on this run, not how long it was open.
+- **Session transcript**, which opens the session's own transcript when it has one and you can open it.
 
 ## Does Bower change what I said?
 

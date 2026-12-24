@@ -30,7 +30,8 @@
                 "group": "How-to guides",
                 "pages": [
                   "how-to/capture-and-find-it-later",
-                  "how-to/write-up-a-run"
+                  "how-to/write-up-a-run",
+                  "how-to/see-who-said-what-in-a-run"
                 ]
               },
               {
@@ -144,10 +145,16 @@
             "icon": "glasses",
             "groups": [
               {
-                "group": "Bower Glasses",
+                "group": "Getting started",
                 "pages": [
                   "bower-glasses/overview",
                   "bower-glasses/set-up",
+                  "bower-glasses/update"
+                ]
+              },
+              {
+                "group": "Bower Glasses",
+                "pages": [
                   "bower-glasses/connectivity",
                   "bower-glasses/capture",
                   "bower-glasses/live-and-protocols",
@@ -325,16 +332,7 @@
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Bower App",
-          "href": "https://app.bowerlabs.ai",
-          "icon": "flask"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
     "light": "/logo/logo-lockup.svg",
