@@ -100,7 +100,7 @@ The [Stripe Data Processing Agreement](https://stripe.com/au/legal/dpa) applies 
 
 | Service | Purpose | Data processed | Location |
 |---------|---------|---------------|----------|
-| [PostHog](https://posthog.com/privacy) ([DPA](https://posthog.com/privacy#data-processing-agreement), separately executed July 2026; **BAA** signed 19 October 2026) | Product analytics, feature flags (consent required in the EU, EEA, UK, and Switzerland; see the [cookie policy](/trust-center/cookies)) | Usage events and feature flag evaluations. No research content | US |
+| [PostHog](https://posthog.com/privacy) ([DPA](https://posthog.com/dpa), separately executed July 2026; **BAA** signed 19 October 2026) | Product analytics, feature flags (consent required in the EU, EEA, UK, and Switzerland; see the [cookie policy](/trust-center/cookies)) | Usage events and feature flag evaluations. No research content | US |
 | [Langfuse](https://langfuse.com/privacy) ([DPA](https://clickhouse.com/legal/agreements/data-processing-addendum), incorporated by reference; **BAA** signed 14 September 2026) | AI response quality monitoring | AI request and response **text**, which is not de-identified, plus token counts and latency | US (Oregon) |
 | [Google Cloud Trace](https://cloud.google.com/terms/cloud-privacy-notice) | Distributed tracing and performance monitoring | Trace spans, identifiers, request metadata | US |
 | [Google Analytics 4](https://policies.google.com/privacy) | Marketing-site analytics and signup-funnel attribution. In the app it fires only on an allowlist of pre-sign-in pages and stops permanently once you sign in. | Page paths, referrer, GA client id, approximate geography, device and browser. **No research content.** | US |
@@ -119,14 +119,14 @@ When you ask Bower to find papers, resolve a DOI, or look up an author, it queri
 | [Crossref](https://www.crossref.org/) | DOI resolution and citation metadata | DOIs, citation queries | US/UK |
 | [Semantic Scholar](https://www.semanticscholar.org/) | Literature search and citation graph | Search queries, paper identifiers | US |
 | [arXiv](https://arxiv.org/) | Preprint search and metadata | Search queries, arXiv identifiers | US |
-| [Europe PMC](https://europepmc.org/) | Biomedical literature search | Search queries, identifiers | EU |
+| [Europe PMC](https://europepmc.org/) | Biomedical literature search | Search queries, identifiers | UK |
 | [Unpaywall](https://unpaywall.org/) | Open-access availability lookup | DOIs | US/Canada |
 | [ORCID](https://info.orcid.org/privacy-policy/) | Researcher identity lookup | ORCID iDs you enter, returned as public profile names and works | US |
-| [UniProt](https://www.uniprot.org/help/privacy) | Protein record lookup | Gene symbols, protein names, UniProt accessions | EU |
+| [UniProt](https://www.uniprot.org/help/privacy) | Protein record lookup | Gene symbols, protein names, UniProt accessions | UK/Switzerland/US |
 | [NCBI Gene](https://www.nlm.nih.gov/web_policies.html) | Gene record lookup | Gene symbols, NCBI Gene IDs | US |
-| [ChEMBL](https://www.ebi.ac.uk/data-protection/privacy-notice/) | Compound and drug record lookup | Compound names, ChEMBL IDs | EU |
+| [ChEMBL](https://chembl.gitbook.io/chembl-interface-documentation/data-protection-privacy-notice-for-chembls-public-website) | Compound and drug record lookup | Compound names, ChEMBL IDs | UK |
 | [RCSB PDB](https://www.rcsb.org/pages/policies) | 3D structure lookup | Structure search queries, PDB IDs | US |
-| [Ensembl](https://www.ensembl.org/info/about/legal/privacy.html) | Genome annotation lookup | Gene symbols, Ensembl IDs | EU |
+| [Ensembl](https://www.ensembl.org/about/articles/privacy-and-cookies) | Genome annotation lookup | Gene symbols, Ensembl IDs | UK |
 
 These are public scholarly registries and biology databases handling public identifiers and search queries, not personal or research content, so no DPA or BAA is required. **Restricted-mode workspaces never reach any of them**: a fail-closed check runs before any request leaves Bower, and if it cannot confirm the workspace is allowed to contact public research services, nothing is sent. The **Public sources** switch in the chat composer blocks all twelve as well, for every message you send while it's off.
 
