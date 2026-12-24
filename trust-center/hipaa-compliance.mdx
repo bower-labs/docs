@@ -11,11 +11,11 @@ Separately from the controls on this page, Bower's health information security p
 
 ## What Restricted mode does
 
-When enabled, two restrictions take effect immediately:
+When enabled, three restrictions take effect immediately:
 
 - **AI processing is restricted to Google (Vertex AI) only.** Only routes covered by a signed Business Associate Agreement are permitted; any AI route to a provider without a BAA is blocked at the API level. Every AI feature already routes to Vertex AI for all workspaces, so this restriction is a guarantee that it stays that way rather than a change you will notice.
 - **Content only reaches services covered by a BAA.** AI quality monitoring runs at a provider covered by our signed BAA, so request and response text stays inside that boundary rather than being withheld from it. Session replay, autocapture, and every other content-bearing analytics capture remain disabled. Plain analytics events, which carry only event names and metadata and never content, still operate.
-- **External sharing is disabled.** Share links cannot be created for any artifact in the workspace. Existing share links are not retroactively removed, but no new ones can be generated.
+- **External sharing is disabled.** Share links cannot be created for any artifact in the workspace, and every existing share link stops working.
 
 These restrictions are enforced server-side by middleware; they cannot be bypassed from the frontend.
 
@@ -38,7 +38,7 @@ Most of these send content to a third party that has not signed a BAA, so the wo
 | **Connectors** (Google Drive, Notion, OneNote, and the rest) | Unavailable. Connecting an account and importing from one are both blocked. |
 | **AI app access** (connecting Bower to Claude, ChatGPT, or another AI app) | Blocked. Those apps reach Bower through a gateway that is not BAA-covered. |
 | **[Calls](/workspaces-and-account/calls)** | Unavailable. LiveKit, which carries calls, is covered by a BAA, but calls are not yet offered in Restricted mode. |
-| **Share links** | Cannot be created. Links made before Restricted mode was enabled are not removed automatically; review them yourself. |
+| **Share links** | Cannot be created. Links made before Restricted mode was enabled stop working when it is turned on. |
 | **Literature and citation lookups in Bower** (OpenAlex, Crossref, Semantic Scholar, arXiv, Europe PMC, Unpaywall, ORCID) | Unavailable. Searching them would send your query to a public scholarly API. |
 | **Web search and opening web links in Bower** (in chat, in live agent mode, when Bower writes a note from a web page, and the instrument lookup and manual search for [equipment](/organisation/equipment)) | Unavailable. A search would send your question to the open web, and opening a link would send a request to whatever site it names. Bower says so and answers from your workspace instead. |
 | **Biology database lookups in Bower** (UniProt, NCBI Gene, ChEMBL, RCSB PDB, Ensembl) | Unavailable. A lookup would send your query to a public biology database. |
@@ -72,7 +72,7 @@ A confirmation dialog will explain exactly what changes. Once confirmed, restric
 
 ## Disabling Restricted mode
 
-You can disable Restricted mode from the same toggle. A warning dialog will explain that the protections will be removed. Disabling is also immediate: AI provider restrictions are lifted and sharing is re-enabled.
+You can disable Restricted mode from the same toggle. A warning dialog will explain that the protections will be removed. Disabling is also immediate: AI provider restrictions are lifted and new share links can be created. Links that stopped working when Restricted mode was turned on stay off.
 
 ## Important notes
 
