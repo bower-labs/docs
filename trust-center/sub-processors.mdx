@@ -49,7 +49,7 @@ Voice transcription runs entirely on Google. Gemini on Vertex AI handles it by d
 | Service | Purpose | Data processed | Location |
 |---------|---------|---------------|----------|
 | [Tiptap](https://tiptap.dev/privacy-policy) | Converts uploaded Word (.docx) files into Bower documents, preserving formatting and embedded images. | The contents of the Word file you upload | EU |
-| [Google Workspace (Drive API)](https://workspace.google.com/terms/dpa_terms.html) | Converts legacy Word (.doc) files to .docx. The file is converted, exported, and then deleted. File names are not sent. | The contents of the legacy .doc file you upload | US |
+| [Google Workspace (Drive API)](https://cloud.google.com/terms/cloud-privacy-notice) ([DPA](https://cloud.google.com/terms/data-processing-addendum)) | Converts legacy Word (.doc) files to .docx. The file is converted, exported, and then deleted. File names are not sent. | The contents of the legacy .doc file you upload | US |
 
 Google Workspace is covered by a **separate signed BAA** (executed July 2026), distinct from the Google Cloud BAA. Legacy .doc conversion is not routed through the Restricted-mode egress gate, so this row is the record that the sub-processor handling it is BAA-covered.
 
