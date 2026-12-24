@@ -128,16 +128,17 @@ For control documentation, security questionnaires, or a DPA, email [privacy@bow
 
 ## Infrastructure & sub-processors
 
-All primary data is hosted on **Google Cloud Platform (us-central1)**. The summary below covers our main infrastructure and AI providers. See the [complete sub-processor list](/trust-center/sub-processors) for every provider, the data it processes, and its current DPA or BAA status. Restricted mode is a separate HIPAA control: it blocks protected content from providers without a signed BAA.
+All primary data is hosted on **Google Cloud Platform in the US**: the database and servers in us-central1, and uploaded files and backups in the US multi-region. [Data residency](/trust-center/sub-processors#data-residency) lists every location, logs included. The summary below covers our main infrastructure and AI providers. See the [complete sub-processor list](/trust-center/sub-processors) for every provider, the data it processes, and its current DPA or BAA status. Restricted mode is a separate HIPAA control: it blocks protected content from providers without a signed BAA.
 
 <AccordionGroup>
   <Accordion title="Infrastructure & hosting" icon="server">
     | Service | Purpose | Location |
     |---------|---------|----------|
-    | [Google Cloud Platform](https://cloud.google.com/terms/cloud-privacy-notice) | Database, file storage, compute, async jobs | US (us-central1) |
+    | [Google Cloud Platform](https://cloud.google.com/terms/cloud-privacy-notice) | Database, file storage, compute, async jobs | US (us-central1; files and backups in the US multi-region) |
     | [Firebase Authentication](https://firebase.google.com/support/privacy) | User authentication (email/password, Google OAuth) | US |
-    | [Cloudflare Turnstile](https://www.cloudflare.com/privacypolicy/) | Bot protection during sign-up | Global (edge) |
-    | [Amazon Web Services (Amazon SES)](https://aws.amazon.com/privacy/) | Account email (invites, verification, password reset), starting soon | US (us-east-1) |
+    | [Cloudflare Turnstile](https://www.cloudflare.com/privacypolicy/) | Bot protection during sign-up and password reset | Global (edge) |
+    | [Amazon Web Services (Amazon SES)](https://aws.amazon.com/privacy/) | Account email (invites, verification, password reset) | US (us-east-1) |
+    | [LiveKit](https://livekit.com/privacy) | Voice and video [calls](/workspaces-and-account/calls) | Nearest server to each participant; account in the US |
   </Accordion>
 
   <Accordion title="AI processing" icon="microchip-ai">
@@ -147,12 +148,11 @@ All primary data is hosted on **Google Cloud Platform (us-central1)**. The summa
     |---------|---------|----------|
     | [Google AI (Gemini, Vertex AI)](https://cloud.google.com/terms/cloud-privacy-notice) | AI chat (Bower), live mode, OCR, embeddings | US |
     | [Google Cloud Speech-to-Text](https://cloud.google.com/terms/cloud-privacy-notice) | Voice note transcription | US |
-    | [Anthropic](https://www.anthropic.com/privacy) | AI chat (Bower), agent tasks | US |
   </Accordion>
 
 </AccordionGroup>
 
-<sub>Sub-processor list reviewed quarterly. Last reviewed: August 2026. [View full list →](/trust-center/sub-processors)</sub>
+<sub>Sub-processor list reviewed quarterly. Last reviewed: September 2026. [View full list →](/trust-center/sub-processors)</sub>
 
 ---
 

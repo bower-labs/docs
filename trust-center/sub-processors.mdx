@@ -13,15 +13,15 @@ This page covers services that process data **inside Bower**. Cookies and tags o
 
 For most providers, the DPA is **incorporated by reference** into the vendor's commercial terms: when we accept those terms to use the service, the DPA's data-protection obligations (including GDPR Standard Contractual Clauses for international transfers, UK/Swiss equivalents, and CCPA/CPRA) apply automatically, with no separate signature required. Where a provider offers a separately executed DPA, we link it next to the service below.
 
-Separately, **HIPAA** protections require a signed Business Associate Agreement (BAA). Only providers with a signed BAA (currently Google Cloud, Google Workspace, and Langfuse in its HIPAA region) may process content for workspaces in **[Restricted mode](/trust-center/hipaa-compliance)**; every other provider on this page is blocked server-side for those workspaces. PostHog also signed a BAA with us in October 2026, and since November 2026 we rely on it. It does not cover PostHog's own AI features, which we use, so PostHog still receives behavior data only (event names and metadata), never your content, from any workspace, Restricted or not. A BAA with Amazon Web Services has been in place since November 2026 and covers account email, which carries no research content either.
+Separately, **HIPAA** protections require a signed Business Associate Agreement (BAA). Only providers with a signed BAA (currently Google Cloud, Google Workspace, and Langfuse in its HIPAA region) may process content for workspaces in **[Restricted mode](/trust-center/hipaa-compliance)**; every other provider on this page is blocked server-side for those workspaces. LiveKit, which carries [calls](#calls), has been covered by a BAA since December 2026, but calls are not yet offered in Restricted mode. PostHog also signed a BAA with us in October 2026, and since November 2026 we rely on it. It does not cover PostHog's own AI features, which we use, so PostHog still receives behavior data only (event names and metadata), never your content, from any workspace, Restricted or not. A BAA with Amazon Web Services has been in place since November 2026 and covers account email, which carries no research content either.
 
 ## Infrastructure & hosting
 
 | Service | Purpose | Data processed | Location |
 |---------|---------|---------------|----------|
-| [Google Cloud Platform](https://cloud.google.com/terms/cloud-privacy-notice) | Infrastructure, database, file storage, async job processing | All user data, files, database records | US (us-central1) |
+| [Google Cloud Platform](https://cloud.google.com/terms/cloud-privacy-notice) | Infrastructure, database, file storage, async job processing | All user data, files, database records | US (us-central1; files and backups in the US multi-region) |
 | [Firebase Authentication](https://firebase.google.com/support/privacy) | User authentication (email/password, Google OAuth) | Email addresses, authentication tokens | US |
-| [Cloudflare Turnstile](https://www.cloudflare.com/privacypolicy/) ([Turnstile Privacy Addendum](https://www.cloudflare.com/turnstile-privacy-policy/)) | Bot protection during sign-up | IP addresses, browser fingerprint data | Global (edge) |
+| [Cloudflare Turnstile](https://www.cloudflare.com/privacypolicy/) ([Turnstile Privacy Addendum](https://www.cloudflare.com/turnstile-privacy-policy/)) | Bot protection during sign-up and password reset | IP addresses, browser fingerprint data; at sign-up, a random visitor ID that Bower stores in your browser | Global (edge) |
 
 ## Account email
 
@@ -67,6 +67,14 @@ When you connect external services to Bower (either letting Bower search your ot
 | [Composio](https://composio.dev/privacy) | Managed OAuth gateway for outbound [Connectors](/integrations/connectors). Holds your OAuth tokens for Drive, Notion, Slack, GitHub and other tools so Bower never sees them. | OAuth tokens for connected providers; tool-invocation requests and responses during federated reads | US |
 
 Connectors and external AI access are **not yet available in [Restricted-mode](/trust-center/hipaa-compliance) workspaces**; neither provider's BAA is signed yet. Both surfaces are blocked server-side for Restricted-mode workspaces until that's in place.
+
+## Calls
+
+| Service | Purpose | Data processed | Location |
+|---------|---------|---------------|----------|
+| [LiveKit](https://livekit.com/privacy) ([DPA](https://livekit.com/legal/data-processing-addendum), incorporated by reference; **BAA** signed 18 December 2026) | Carries workspace [calls](/workspaces-and-account/calls) from the web, the Bower app and Bower Glasses | Live camera, microphone and screen-share streams, and call chat messages, passed through and not recorded; participant display names; call room names and pseudonymous participant IDs | Media goes through LiveKit's servers nearest each participant; Bower's LiveKit account is in the US |
+
+**Agreement status:** LiveKit's Data Processing Addendum, including the EU Standard Contractual Clauses and the UK transfer addendum, applies through LiveKit's terms with no separate signature. A Business Associate Agreement signed on 18 December 2026 covers Bower's production LiveKit account, and we rely on it. **Calls stay unavailable in Restricted-mode workspaces for now.** The BAA makes it possible to offer them there; if we do, we will update this page and [HIPAA compliance](/trust-center/hipaa-compliance) first.
 
 ## Documentation and help search
 
@@ -124,7 +132,14 @@ These are public scholarly registries and biology databases handling public iden
 
 ## Data residency
 
-All primary data (database, files, backups) is stored in Google Cloud's **us-central1** region (Iowa, USA). AI processing may occur in the provider's default region as listed above.
+Our main stores for your account data and workspace content are on Google Cloud in the **United States**; some logs are kept elsewhere, as the last two items say. Each kind of data, by location:
+
+- **Database and application servers:** the `us-central1` region (Iowa, USA).
+- **Uploaded files, database backups and product usage data:** Google Cloud's US multi-region, which keeps them in data centers inside the United States.
+- **Service and audit logs**, which can include IP addresses, account identifiers and records that our database maintenance jobs print: Google Cloud Logging's global location, so Google may store them outside the US.
+- **Logs of who accessed our file storage, and our compliance audit reports:** Google Cloud in Australia (`australia-southeast1`, Sydney).
+
+AI processing may occur in the provider's default region as listed above. Some newer Google AI models run on Google's global endpoint, which can serve a request from a region outside the US.
 
 ## Changes to this list
 
