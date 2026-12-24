@@ -13,7 +13,7 @@ Both layers run on every request — the answer Bower gives is the **most restri
 
 ## Workspace roles
 
-When you invite someone, you pick their role. Owner, Admin, and Member are **paid seats**; Guest is a **free seat** with a per-tier cap. Permissions cascade — Owner has everything Admin has, Admin has everything Member has.
+When you invite someone, you pick their role. Owner, Admin, and Member are **paid seats**; Guests are **free**, with no limit on any plan. Permissions cascade — Owner has everything Admin has, Admin has everything Member has.
 
 | | Owner | Admin | Member | Guest |
 |---|:-:|:-:|:-:|:-:|
@@ -27,7 +27,7 @@ When you invite someone, you pick their role. Owner, Admin, and Member are **pai
 | Manage workspace settings | yes | yes | no | no |
 | Manage billing | yes | yes | no | no |
 | Read **Only specific people** entities (admin oversight) | yes | only if on the list | only if on the list | only if on the list |
-| Read **Just me** entities | only if on the list | only if on the list | only if on the list | only if on the list |
+| Read **Just me** entities | only their own | only their own | only their own | no |
 | Transfer workspace ownership | yes | no | no | no |
 
 ¹ Between Member and Admin. Nobody can be made Owner by a role change: the Owner changes only through [Transfer ownership](/workspaces-and-account/manage-account#transfer-workspace-ownership).
@@ -132,7 +132,7 @@ Every privacy-mode change and access-list change is recorded in the audit log:
 * When it happened.
 * What entity it affected.
 
-Entries record the item's title but never its content, and name people by ID, not by email or name.
+Entries never include the item's content. See [Audit logs](/trust-center/audit-logs) for what each one shows.
 
 ## Frequently asked
 
