@@ -98,10 +98,11 @@ A failed call carries a code, such as `NOT_FOUND`, `LINK_CAP_EXCEEDED`, or `REST
 
 ## What does a connected app use up?
 
-- **AI chats.** Each long document, batch of notes with one Bower writes, or new instrument your app asks for counts as one chat.
+- **AI chats.** Each long document, batch of notes with one Bower writes, or new instrument with a make or model (Bower looks it up online) counts as one chat.
+- **Text extractions.** Turning an image or PDF into a note can use your workspace's text extraction allowance.
 - **Transcription minutes.** Transcription uses your workspace's minutes for the billing period.
 
-There is also an hourly limit on how much AI work a connection can start, processing files included. Past it, the call fails with `EXTERNAL_PAID_WORK_LIMIT`, nothing is started, and the message says when to try again.
+There is also an hourly limit on how much of this work your connected apps can start for you in a workspace: long documents, batches of notes, instrument lookups, and files processed in the background. Past it, the call fails with `EXTERNAL_PAID_WORK_LIMIT`, nothing is started, and the message says when to try again.
 
 ## Privacy and security
 
