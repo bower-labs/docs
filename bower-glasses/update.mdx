@@ -1,116 +1,61 @@
 ---
 title: "Update your glasses"
-description: "Glasses updates arrive in rounds through the Bower app. What each round looks like, what to do when one stops, and how to check the update is finished."
+description: "How to update your glasses in the Bower app, what to expect while it runs, and what to do if an update stops."
 ---
 
-Your glasses get software updates through the Bower app. A full update arrives in **rounds**, not all at once:
-
-- **Glasses that have been updated before:** 2 rounds, about 10 minutes.
-- **New glasses, straight out of the box:** 3 or 4 rounds, about 20 to 30 minutes.
-
-The glasses restart during the update, sometimes more than once. That's expected: keep Bower open with your phone close by, and they reconnect by themselves.
+The Bower app updates your glasses' software for you. When an update is ready, Bower offers it as soon as your glasses connect.
 
 ## Before you start
 
-- **Update the Bower app** from the App Store or Google Play. An older app installs older glasses software.
-- **Use one phone.** If another phone has connected to these glasses, turn its Bluetooth off or update Bower on it too. An older Bower app can undo the update.
-- **Charge the glasses.** The update won't start on a nearly flat battery.
-- **Give your phone internet.** It downloads the update over Wi-Fi or mobile data. [Phone link or Cloud](/bower-glasses/connectivity#phone-link-or-cloud) says how each connection handles it.
-- **New glasses may need Wi-Fi.** Their older software downloads the update itself, over a network with a password or your phone's hotspot. Check [which networks work](/bower-glasses/connectivity#choosing-a-wi-fi-network-for-cloud).
-- **Allow about 30 minutes** with the phone next to the glasses and Bower open on the update screen.
+- **Update the Bower app** from the App Store or Google Play first. An older app installs older glasses software.
+- **Use one phone.** If another phone also connects to these glasses, turn its Bluetooth off until you've finished, or update Bower on it too.
+- **Charge your glasses.**
+- **Make sure your phone has internet**, over Wi-Fi or mobile data.
+- **New glasses may need Wi-Fi.** Some download their first update themselves, over a Wi-Fi network or your phone's hotspot. See [which networks work](/bower-glasses/connectivity#choosing-a-wi-fi-network-for-cloud).
+- **Allow time.** Keep your phone next to the glasses with Bower open until you're done. New glasses can take up to half an hour.
 
 ## What to expect
 
-```mermaid
-flowchart TD
-    new([New glasses start here]) --> r1
-    some([Some new glasses start here]) --> r2
-    before([Glasses updated before start here]) --> r3
-    r1["Round 1: the glasses app catches up"] --> r2
-    r2["Round 2: system software and firmware catch up"] --> r3
-    r3["Round 3: the glasses app and system software"] --> r4
-    r4["Round 4: firmware, always last"] --> done([Up to date])
-```
+- **New glasses usually need a few updates in a row.** **Update installed** means that one update is done, not necessarily all of them.
+- **Your glasses switch off and restart** during an update, sometimes more than once. They reconnect by themselves.
+- **Bower checks your glasses each time they connect** and offers whatever is left, so you don't need to keep track.
 
-Find where your glasses start and follow the arrows down. You don't need to know which round you're on: Bower checks the glasses each time they connect and offers whatever is left.
-
-## Step by step
-
-<Note>
-  The screenshots are from an iPhone. The steps are the same on Android.
-</Note>
+## Update your glasses
 
 <Steps>
   <Step title="Start the update">
-    Connect your glasses in the Bower app. When an update is due, Bower shows **Update available**: tap **Update now**. During [setup](/bower-glasses/set-up#pair-and-set-up), the **Firmware** step starts the update by itself.
+    Connect your glasses. When Bower shows **Update available**, tap **Update now**. If you're setting up new glasses, the **Firmware** step starts the update by itself.
 
-    If Bower asks for Wi-Fi, tap **Connect to Wi-Fi**, choose a network, then tap **Update now**.
-
-    <Frame>
-      <img src="/images/bower-glasses/update-available.jpg" alt="The Update available screen, with Update now and Not now buttons" width="280" />
-    </Frame>
+    If Bower asks you to put the glasses on Wi-Fi, tap **Connect to Wi-Fi**, choose a network, then tap **Update now**.
   </Step>
   <Step title="Let it run">
-    Bower downloads the update, to your phone or straight to the glasses over Wi-Fi, and shows each part as it installs. Some parts show no percentage while the glasses install them, such as the glasses app: "Your glasses are installing this part themselves and can't report progress until it's done. Their app restarts at the end." After that, **Glasses app updated** means Bower is checking whether the glasses need anything else, and it stays with any part they go on to install themselves. If your phone asks to join your glasses' network, tap **Join** on iPhone or **Connect** on Android. Keep the screen open and don't tap **Cancel**.
-
-    <Columns cols={2}>
-      <Frame caption="Downloading to your phone">
-        <img src="/images/bower-glasses/update-downloading.jpg" alt="Downloading to this phone, with a progress bar and a Cancel button" width="280" />
-      </Frame>
-      <Frame caption="Installing the firmware">
-        <img src="/images/bower-glasses/update-installing-firmware.jpg" alt="Installing firmware, step 2 of 2, with a note that the glasses switch off and restart when it finishes" width="280" />
-      </Frame>
-    </Columns>
+    Bower downloads the update and shows each part as it installs. Some parts show no percentage while the glasses install them: that's normal, keep waiting. If your phone asks to join your glasses' network, tap **Join** on iPhone or **Connect** on Android. Keep the screen open and don't tap **Cancel**.
   </Step>
   <Step title="Wait for the restart">
-    When the firmware installs, the glasses switch off and restart. Bower shows **Glasses restarting…**, and they reconnect by themselves within a minute or two.
+    Near the end, the glasses switch off and restart. Bower shows **Glasses restarting…**, and they reconnect by themselves, usually within a minute or two.
   </Step>
-  <Step title="Tap Done">
-    **Update installed** means this round is finished, not necessarily the whole update.
-
-    <Frame>
-      <img src="/images/bower-glasses/update-installed.jpg" alt="Update installed at 100 percent, with a Done button" width="280" />
-    </Frame>
-  </Step>
-  <Step title="Do the next round">
-    Once the glasses reconnect, **Firmware update available** shows at the top of the **Devices** tab if anything is left. Tap it and start again from the first step. One tap often covers two rounds.
-
-    <Frame>
-      <img src="/images/bower-glasses/update-devices-row.jpg" alt="The Devices tab with Firmware update available at the top" width="280" />
-    </Frame>
+  <Step title="Tap Done, then check for more">
+    When you see **Update installed**, tap **Done**. Once the glasses reconnect, look at the top of the **Devices** tab. If **Firmware update available** shows there, tap it and update again.
   </Step>
 </Steps>
 
+## Check the update is finished
+
+Your glasses are up to date when they're connected and the **Devices** tab no longer shows **Firmware update available**. To be sure, disconnect the glasses on the **Devices** tab and connect them again: Bower checks for updates each time they connect.
+
 ## If an update stops
 
-**Firmware update failed** means the round stopped partway. The parts that finished stay installed, so **Retry** installs only what is left. During setup, **Continue anyway** skips the update so you can start capturing; tap **Firmware update available** on the **Devices** tab to finish it later.
+**Firmware update failed** means the update stopped partway. Nothing is lost: the parts that finished stay installed, and **Retry** carries on from where it stopped. During setup, **Continue anyway** lets you start using your glasses and finish the update later from the **Devices** tab.
 
 | What you see | What to do |
 | --- | --- |
-| "Your glasses are not on Wi-Fi. They need it to download the update." | Tap **Connect to Wi-Fi**, join a network with internet (your phone's hotspot works), then tap **Update now**. |
-| "Your glasses couldn't download the update over their Wi-Fi." | Tap **Change Wi-Fi**, pick a network that stays connected, then tap **Retry**. |
-| "Your glasses couldn't download the update from this phone." | Keep your phone next to the glasses with Bower open, then tap **Retry**. |
-| The download fails while your iPhone is linked to the glasses | Tap **Download first**. See [What Phone link uses on your phone](/bower-glasses/connectivity#what-phone-link-uses-on-your-phone). |
-| "This phone couldn't connect to your glasses directly." | Accept your phone's prompt to join the glasses' network, then tap **Retry**. |
-| **Glasses restarting…** for several minutes, then "Glasses didn't reconnect." | Wait. If they stay off, switch them on with the power button. **Retry** waits until they're connected again. If they don't come back, tap **Continue anyway** and connect them from the **Devices** tab. |
-| "Update stalled — no progress reported by the glasses." | Check the glasses are on and close to your phone, then tap **Retry**. |
-| "Your glasses stopped the update. Try again." | Charge the glasses, keep them close, then tap **Retry**. |
-| "Your glasses don't have enough free space for the update." | Free up space in [Glasses storage](/bower-glasses/connectivity#glasses-storage), then tap **Retry**. |
-| "Update cancelled." | **Cancel** stopped the download. Tap **Retry** when you can leave the screen open until the end. |
-| The glasses don't appear on the **Devices** tab after an update | Put them in [pairing mode](/bower-glasses/set-up#put-your-glasses-in-pairing-mode), then tap **Scan again**. |
-| The update keeps coming back, or the versions go backwards | Another phone with an older Bower app is connecting to the glasses. Turn Bluetooth off on that phone or update Bower there, then update again. |
+| "Your glasses are not on Wi-Fi. They need it to download the update." | Tap **Connect to Wi-Fi**, choose a network with internet (your phone's hotspot works), then tap **Update now**. |
+| "Your glasses couldn't download the update over their Wi-Fi." | Tap **Change Wi-Fi**, choose another network, then tap **Retry**. |
+| "Your glasses couldn't download the update from this phone." or "This phone couldn't connect to your glasses directly." | Keep your phone next to the glasses with Bower open. If your phone asks to join the glasses' network, accept, then tap **Retry**. |
+| **Glasses restarting…** for several minutes, or "Glasses didn't reconnect." | If the glasses are off, switch them on with the power button. **Retry** works once they're connected again. |
+| "Update stalled — no progress reported by the glasses." or "Your glasses stopped the update. Try again." | Charge the glasses, keep them close to your phone, then tap **Retry**. |
+| "Your glasses don't have enough free space for the update." | Delete some photos or videos in [Glasses storage](/bower-glasses/connectivity#glasses-storage), then tap **Retry**. |
+| The update keeps coming back | Another phone may be connecting to the same glasses. Turn Bluetooth off on that phone, or update Bower on it, then update again. |
+| The glasses don't show on the **Devices** tab afterward | Put them in [pairing mode](/bower-glasses/set-up#put-your-glasses-in-pairing-mode), then tap **Scan again**. |
 
-## Check the update is finished
-
-**Update installed** covers one round, so the versions are the only sure sign the whole update is done.
-
-1. With the glasses connected, open the **Devices** tab, scroll to the bottom and tap **Connectivity**.
-2. On the **Device** tab, tap **Refresh version info**.
-3. Read the **Firmware** and **App version** rows.
-
-| Row | Should read |
-| --- | --- |
-| **Firmware** | MTK MentraLive_20260923.0 · BES 3.4.0.264 |
-| **App version** | 3.4.0 |
-
-These are the versions the Bower app installs as of December 2026. Anything else means a round is still to come: tap **Firmware update available** on the **Devices** tab. If that row isn't there, disconnect the glasses and connect them again so Bower checks them.
+Still stuck? [Send us feedback](/workspaces-and-account/feedback) with the message you saw.
