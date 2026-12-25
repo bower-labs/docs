@@ -45,6 +45,14 @@ Yes. Bower can add or remove bold, italic, underline, strikethrough, highlight, 
 - *"Link 'Smith et al. 2024' to its DOI"*
 - *"Remove the strikethrough from the second paragraph"*
 
+## Where does Bower get the values it writes?
+
+From a source in the conversation: an item Bower read, a message you typed, or what you said aloud in Live. When Bower writes a note from chat and the note states two or more measured values that none of those sources holds, Bower first stops and checks. It reads the item they come from, or writes the note without them and tells you which values weren't found. It's a check, not a guarantee, so compare figures with their source before relying on them.
+
+A note written from a [spreadsheet](/organisation/spreadsheets) uses the values Bower read from the sheet's cells, not a copy from an earlier note or message.
+
+If an edit across several cells would make the note contradict its own data, such as relabeling codes so they no longer match the note's key, Bower changes nothing yet. It asks you one question, with the readings it can see as choices.
+
 ## What will Bower not do?
 
 - **Format inline code or an empty block.** Text shown as inline code keeps its own style, and an empty paragraph has no text to format.

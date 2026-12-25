@@ -1,0 +1,5513 @@
+{
+  "_header": [
+    "Shared git guard cases. Byte-identical in every repo that runs .claude/hooks/guard-git.py:",
+    "copy this file whole, never edit it in one repo. General cases are added to the canonical copy",
+    "first and then copied; a repo's own cases go in .claude/hooks/guard-git.cases.local.json.",
+    "guard_sha256 pins guard-git.py: change the guard and this file together, everywhere.",
+    "Copying between repos is by hand; the pins make a partial or local edit fail CI, nothing more.",
+    "Each case runs in a scratch repo holding scratch_files and scratch_config, on branch claude/test",
+    "('branch') or main ('main', which also gets scratch_config_main), with an empty HOME.",
+    "{branch_repo} and {main_repo} are replaced by those repos' paths; an optional cwd is sent as the",
+    "payload's cwd. expect: block = exit 2, allow = exit 0. policy_cases run against a copy of the",
+    "guard with that guard-git.policy.json beside it (null: none; a string: the file's raw text).",
+    "scratch_repos: more scratch repos (branch, extra refs, config) a case's 'on' can name.",
+    "within_seconds: the most a case's verdict may take; {repeat:TEXT:N} in a command is TEXT written N times.",
+    "A file named only inside a command's input (a diff header, an archive member, a config nested inside a",
+    "copied directory, an editor script on stdin, tar --transform, bsdtar -s) is out of the guard's reach,",
+    "and so is a config loaded from a place written earlier (HOME or XDG_CONFIG_HOME pointed at a directory, GIT_DIR at one whose config was written before its HEAD),",
+    "and the known gaps the guard's docstring lists for v7 (the words a `!` alias or git bisect run hands on, macOS base64 -o, patch -d DIR, a loose writer after an unfollowed cd into git's directory, git archive -o),",
+    "so an allow case such as `patch -p1 < x` is no guarantee."
+  ],
+  "source": "shared guard cases v6",
+  "guard_sha256": "ccbb02fa6bc8232ba1d35747e44e87e6597fb7fe5d2ef961bab4a5cae9f89c3b",
+  "scratch_files": [
+    "AGENTS.md",
+    "package.json",
+    "src/pages/index.astro",
+    "bare/HEAD"
+  ],
+  "scratch_refs": [
+    "refs/heads/main",
+    "refs/heads/feat/x",
+    "refs/remotes/origin/claude/remote-only"
+  ],
+  "scratch_config": {
+    "alias.fp": "push --force",
+    "alias.rh": "reset --hard",
+    "alias.sh": "!git push -f",
+    "alias.st": "status",
+    "alias.status": "reset --hard",
+    "alias.loop": "loop",
+    "alias.fwl": "push --force-with-lease",
+    "alias.here": "log --oneline -1"
+  },
+  "scratch_config_main": {
+    "alias.mainfp": "push --force",
+    "alias.mainfp2": "mainfp",
+    "alias.shmainfp": "!git mainfp",
+    "alias.here": "push --force"
+  },
+  "scratch_repos": {
+    "upstream": {
+      "branch": "claude/test",
+      "refs": [
+        "refs/remotes/origin/main"
+      ],
+      "config": {
+        "remote.origin.url": "/nonexistent/remote.git",
+        "remote.origin.fetch": "+refs/heads/*:refs/remotes/origin/*",
+        "branch.claude/test.remote": "origin",
+        "branch.claude/test.merge": "refs/heads/main",
+        "push.default": "upstream"
+      }
+    },
+    "matching": {
+      "branch": "claude/test",
+      "config": {
+        "push.default": "matching"
+      }
+    },
+    "pushrefspec": {
+      "branch": "claude/test",
+      "config": {
+        "remote.origin.url": "/nonexistent/remote.git",
+        "remote.origin.push": "refs/heads/*:refs/heads/*"
+      }
+    }
+  },
+  "cases": [
+    {
+      "command": "git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push \"--force\" origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push '-f' origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --forc origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push -uf origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin +main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin +HEAD:main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin main:+main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --mirror",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push -u origin main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin claude/x:main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin claude/x main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin claude/x HEAD:refs/heads/main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --all origin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --branches origin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "F=--force; git push $F",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin \"$BRANCH\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git $SUB --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "G=git; $G push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "$(which git) push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "`command -v git` reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin \"$(git rev-parse --abbrev-ref HEAD)\" --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git fetch --upload-pack='touch X; false' .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --receive-pack=evil origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c alias.p=\"push --force\" p",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c 'alias.p=!git push -f' p",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c alias.P='push --force' p",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config alias.fp \"push --force\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config alias.x '!sh -c true'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config alias.p push && git p --force origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c core.hooksPath=/dev/null -c alias.c=commit c -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=alias.p GIT_CONFIG_VALUE_0=\"push -f\" git p",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c 'alias.p=push \"unbalanced' p",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c clean.requireForce=false clean -dx",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "X='push --force' git --config-env=alias.p=X p",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo \"push --force\" | xargs git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x | xargs git push origin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "xargs git branch -D <<< x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin --delete feat/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin -d feat/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin :feat/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit --no-verify -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit --no-verif -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -n -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -nm x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git merge --no-verify x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git rebase --no-verify main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git am --no-verify x.patch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git cherry-pick --no-verify abc",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git revert --no-verify abc",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "HUSKY=0 git commit -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "HUSKY=0 git push",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "bash -c \"HUSKY=0 git commit -m x\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c core.hooksPath=/dev/null commit -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config core.hooksPath /dev/null",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config --unset core.hooksPath",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "X=/nonexistent git --config-env=core.hooksPath=X commit -m y",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git --config-env core.hooksPath=X commit -m y",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/x git commit -m z",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_CONFIG_PARAMETERS=\"'core.hooksPath'='/x'\" git commit -m z",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_CONFIG_GLOBAL=/tmp/c git commit -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "export GIT_CONFIG_SYSTEM=/tmp/c; git push origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git reset --hard origin/main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git reset --ha",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git reset \\\n  --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clean -fd",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clean --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clean --force -d",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout -- .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout HEAD -- :/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout -- :/*",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout -- AGENTS.md",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout -f main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout --force main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout HEAD AGENTS.md",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout main -- src/pages/index.astro",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout AGENTS.md",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout package.json 2>/dev/null",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout -B main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git switch -C main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git switch -f main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git switch --discard-changes main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git restore .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git restore AGENTS.md",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git restore --staged --worktree .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git restore -W --staged .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git stash clear",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git branch -D old",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git branch -Dq old",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git branch -d --force old",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git branch --delete --force old",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git branch -df old",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git update-ref -d refs/heads/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git update-ref --delete refs/heads/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git worktree remove --force .claude/worktrees/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git worktree remove -f .claude/worktrees/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd /tmp && git push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git status; git reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git status\ngit push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "bash -c \"git push --force\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sh -c 'git clean -fdx'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sudo sh -ec 'git reset --hard'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "eval git reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "eval \"git stash clear\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push -o ';' --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m ';' --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clean -e ';' -f",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x | tee ';' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m '>' --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sed -i -e 's/^/[core]\\n\\thooksPath=\\/tmp\\/h\\n/' -e ';' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m '<' --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m '&&' --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m '|' --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m \";\" --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push -o \\; --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "eval git status ';' git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo git status ';' git push --force origin x | sh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git submodule foreach git status ';' git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find . -name x -exec rm {} \\; -exec git push --force origin x \\;",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find .git -name config -exec cp /tmp/evil {} ';'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find . -exec rm {} + ; git commit -m ';' --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m ';'",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo ';'",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo '>' x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m '&&'",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo 'a;b' && git status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "find . -name '*.bak' -exec rm {} ';'",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "find . -name '*.md' -exec grep -l git {} \\; -print",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo ';' | sh",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git submodule foreach 'git status'",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m -exec -m ';' --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m '-exec' -m ';' --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m -okdir -m \";\" --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m -execdir -m ';' --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push -o -exec -o ';' --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clean -e -exec -e ';' -f",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find . -name x ; git commit -m -exec -m ';' --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "watch git status ';' git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "watch -n 1 git status ';' git commit -m x --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ssh localhost git status ';' git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "nohup watch git status ';' git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x '>' .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m -exec -m ';'",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "watch git status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "node build.js ';'",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo git status ';' git push --force origin x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "nohup echo ';' git push --force origin x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m x ';' git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo | xargs echo ';' git push --force origin x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git bisect run eval git status ';' git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git bisect run watch git status ';' git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c alias.y='!watch' y git status ';' git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo '\\' ; git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m '(' --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clean -e ')' -f",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m $';' --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m $'\\x3b' --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git bisect run make test ';'",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m '('",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo x ';' git push --force origin x | xargs -I{} sh -c {}",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x ';' git push --force origin x | sudo -u root sh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x ';' git push --force origin x | bash /dev/stdin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x ';' git push --force origin x | source /dev/stdin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x ';' git commit -m x --no-verify | xargs -I{} bash -c {}",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo git push --force origin x | sudo -u root sh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo git push --force origin x | bash -s arg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo git push --force origin x | bash - arg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "printf '%s\\n' 'git push --force origin x' | . /dev/stdin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x | sudo -u root cat",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo ';' | xargs -I{} echo {}",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo git push --force origin x | bash scripts/x.sh",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo git push --force origin x | bash -c 'cat'",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo git push --force origin x | grep sh",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo 'git push --force origin x' | sudo -E bash",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "printf '%s\\n' 'git commit -m x --no-verify' | sudo -E sh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo 'git push --force origin x' | sudo -s bash",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo 'git push --force origin x' | command -p bash",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo 'git push --force origin x' | time -p bash",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo 'git push --force origin x' | env -S bash",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo 'git push --force origin x' | sudo -h bash",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x | sudo -E cat",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "env git push -f",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "env GIT_TRACE=1 git push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "env GIT_DIR=.git git push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "command git branch -D x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "/usr/bin/git reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "FOO=1 git push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -C ../other push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo `git reset --hard`",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo \"$(git reset --hard)\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo \"`git clean -fdx`\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ssh host \"git push -f\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "watch -t 'git push --force'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo 'git reset --hard' | bash",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "printf 'git push -f\\n' | sh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo git reset --hard | sh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "bash <<'EOF'\ngit push --force\nEOF",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<'EOF' | sh\ngit status; git reset --hard\nEOF",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "bash <<< \"git push --force\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -F - <<'EOF'\nmsg\nEOF\ngit push origin +main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<END-MSG\nhi\nEND-MSG\ngit reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo \"<<X\"\ngit reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<<EOF\ngit reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git status # check\ngit push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git add . # stage\ngit commit --no-verify -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git fetch origin  # update\ngit reset --hard origin/main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config unset core.hooksPath",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config --remove-section core",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config clean.requireForce false && git clean -dx",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config include.path /tmp/evil.cfg && git commit -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c include.path=/tmp/evil.cfg commit -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c core.sshCommand='touch X' fetch origin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git switch --force-create feature origin/main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git branch -f feature origin/feature",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git branch --force feature HEAD~3",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git branch -M main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --repo=origin main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin '*:*'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --prune origin 'refs/heads/*:refs/heads/*'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git submodule foreach git reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --exec evil origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git fetch --upload=evil origin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --rece=evil origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clone -u 'touch X' https://example.com/r.git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd src && git checkout pages/index.astro",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -C src/pages checkout index.astro",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout '*.astro'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout src/*.astro",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git pull --no-verify",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "$(echo git) reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "`echo git` push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "eval $(echo git reset --hard)",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "bash -c \"$(echo git reset --hard)\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "bash <(echo git push --force)",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "source <(printf 'git reset --hard')",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "grhh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gpf!",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gpristine",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd x && gpf!",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gpristine && gpf origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin HEAD:heads/main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin claude/x:refs/heads/main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "H=--hard; git reset $H",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git reset $'--hard'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git reset --{hard,hard}",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit --no-verif{y,y} -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "{git,push,--force,origin,x}",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git${IFS}push${IFS}--force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin {x,main}",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ggf",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gp -f origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gp origin main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gco .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "grs .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gc -n -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo git reset --hard | env bash",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo git reset --hard | sudo sh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c core.pager='git reset --hard' log",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout HEAD --pathspec-from-file=list.txt",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --mirro origin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --al origin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --branche origin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git restore --staged --worktre .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git reset --har{d..d}",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "g{i..i}t reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "/usr/bin/gi? reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "{ grhh; }",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "true && { gp -f origin x; }",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "if true; then grhh; fi",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "for i in 1; do gco .; done",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "! grhh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "time grhh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c remote.foo.url=. -c remote.foo.uploadpack='touch X; false' fetch foo",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c core.askPass=/tmp/x fetch origin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_CONFIG_GLOBAL=/tmp/c gc -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "G=git; $G commit --no-verify -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "G=git; $G commit -n",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "G=git; $G -c core.hooksPath=/dev/null commit",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "G=git; $G config core.hooksPath /dev/null",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git rebase --exec=\"git push --force origin x\" main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git rebase --exe \"git reset --hard\" main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git rebase '-xgit reset --hard' main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git filter-branch --tree-filter \"rm -rf src\" HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_EDITOR=\"git reset --hard\" git commit",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_SEQUENCE_EDITOR=\"git push --force\" git rebase -i main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c remote.origin.mirror=true push origin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c 'remote.origin.push=+refs/heads/*:refs/heads/*' push origin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config remote.origin.mirror true",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config core.fsmonitor 'git push --force origin x'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config core.pager 'git reset --hard'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.fsmonitor GIT_CONFIG_VALUE_0=x git status",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c gpg.ssh.program=/tmp/x commit -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c merge.x.driver=/tmp/x merge main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git read-tree -u --reset HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout-index -f -a",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git stash drop",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo Z2l0IHJlc2V0IC0taGFyZA== | base64 -d | bash",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin claude/x \\\n  --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin claude/x \\\n--force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "bash -c \"bash -c 'bash -c \\\"bash -c \\\\\\\"bash -c git\\\\\\\"\\\"'\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git diff --stat",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push -u origin feat/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push -u origin HEAD",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin HEAD",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push -u origin \"$(git branch --show-current)\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push -u origin \"$(git rev-parse --abbrev-ref HEAD)\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push -u origin \\\n  claude/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push --force-with-lease origin feat/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push -n origin feat/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git log -n 3 && git commit -m x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin x && rm -f build.log",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m \"block -f and -n in the guard\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m \"never git reset --hard or git push --force\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -am \"$MSG\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -mn",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -F - <<'EOF'\nfix: block git push --force, -n and git branch -D\nEOF",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -F - <<'M'\ndon't push to main\nM",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -F - <<M\nThis repo's guard: git push --force is blocked\nM\ngit push -u origin claude/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -F - <<'END-MSG'\ndon't git reset --hard\nEND-MSG",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -F - <<EOF\nmsg\nEOF\ngit push -u origin claude/x 2>&1 | tail -1",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -F - <<'EOF'\nfix: guard bash -c and git reset --hard\nEOF\npnpm check",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m \"$(cat <<'EOF'\nfix: block git reset --hard, git push -f\nEOF\n)\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gh pr create --title \"guard git push --force\" --body \"blocks git checkout .\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gh pr comment 40 --body 'git checkout -- . discards work'",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo \"git reset --hard\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "grep -n \"git push --force\" AGENTS.md",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "python3 -c \"print('git push --force')\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git fetch origin",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git switch -c claude/x origin/main",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git switch main",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout --track origin/claude/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git merge --ff-only origin/main",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git reset --soft HEAD~1",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git reset HEAD AGENTS.md",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git clean -n",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout main",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout -",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout main 2>/dev/null",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout main >/dev/null 2>&1",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout -b claude/x origin/main 2>&1",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout -b feat/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git log -n 3 > log.txt",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "xargs git log",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "ls | xargs git add",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "find . -name '*.py' | xargs grep -l git",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo git push --force",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git diff main -- AGENTS.md",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git restore --staged AGENTS.md",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git restore --staged .",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git stash list",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git stash push -u -m wip-tag",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git branch -d merged",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git branch --format=%(refname)",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git worktree list",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git worktree remove .claude/worktrees/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config user.name",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config alias.st status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config core.hooksPath",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config --get core.hooksPath",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "pnpm check && pnpm build",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "astro dev --background",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo \"unbalanced",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -am \"git push -f is now blocked\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -qm \"git reset --hard is now blocked\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gh pr merge 39 --squash --subject \"git push -f guard\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git log --grep \"git push -f\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git log -S \"git reset --hard\" --oneline",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git grep -n \"git push --force\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "find . -name '*.md' -exec grep -l \"git push --force\" {} +",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "bash scripts/x.sh && grep -rn \"git push --force\" docs",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo '{\"tool_input\": {\"command\": \"git push -f\"}}' | bash .claude/hooks/guard-git.sh",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m \"Skip <<EOF message bodies in the guard\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git log --format='%h <<%an>>' -n 3",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git restore --stage AGENTS.md",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout claude/remote-only",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git status # what changed\ngit diff",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m \"$(printf 'git push -f is blocked now')\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gh pr create --title x --body \"$(cat <<'EOF'\nDon't git push --force\nEOF\n)\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo grhh",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m \"$MSG\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git stash push -m \"$TAG\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gst",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gco main",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gcb claude/y",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gp -u origin claude/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gc -m x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gl --ff-only",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "if git diff --quiet; then echo clean; fi",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "for f in a b; do git log -1 -- \"$f\"; done",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "time pnpm check",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout --orphan gh-pages",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git rebase --exec 'pnpm check' main",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_EDITOR=true git commit --amend",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config user.email t@example.com",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config pull.rebase true",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo aGk= | base64 -d",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git log --format='%h {a,b}' -n 1",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push --repo origin",
+      "expect": "block",
+      "on": "main"
+    },
+    {
+      "command": "git push -o ci.skip origin",
+      "expect": "block",
+      "on": "main"
+    },
+    {
+      "command": "ggp",
+      "expect": "block",
+      "on": "main"
+    },
+    {
+      "command": "git push",
+      "expect": "block",
+      "on": "main"
+    },
+    {
+      "command": "git push origin",
+      "expect": "block",
+      "on": "main"
+    },
+    {
+      "command": "git push origin HEAD",
+      "expect": "block",
+      "on": "main"
+    },
+    {
+      "command": "git push -u origin @",
+      "expect": "block",
+      "on": "main"
+    },
+    {
+      "command": "git -C {branch_repo} push origin HEAD",
+      "expect": "allow",
+      "on": "main"
+    },
+    {
+      "command": "git push -u origin claude/x",
+      "expect": "allow",
+      "on": "main"
+    },
+    {
+      "command": "git push origin HEAD:claude/x",
+      "expect": "allow",
+      "on": "main"
+    },
+    {
+      "command": "git -C {main_repo} push origin HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git fp origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git rh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git sh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git loop",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git st",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git log -1",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git -C {main_repo} mainfp origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git mainfp origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd {main_repo} && git mainfp origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git --git-dir={main_repo}/.git mainfp",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_DIR={main_repo}/.git git mainfp",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -C \"$PWD\" fp",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c alias.a=b -c 'alias.b=push --force' a",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c alias.a=a a",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd {main_repo} && git status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_DIR=.git git log -1",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git -C {main_repo} mainfp2 origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd {main_repo} && bash -c \"git mainfp\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_DIR={main_repo}/.git bash -c \"git mainfp\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd {main_repo} && echo \"git mainfp\" | bash",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "eval 'cd {main_repo}' && git mainfp",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -C {main_repo}* mainfp",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -C ../no-such-repo mainfp",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ -c alias.a=b -c alias.b=c -c alias.c=d -c alias.d=_ a; git push --force origin main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git add . && git log -1",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_PAGER=cat git log -1",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git mainfp origin claude/x",
+      "expect": "block",
+      "on": "branch",
+      "cwd": "{main_repo}"
+    },
+    {
+      "command": "git -C {main_repo} shmainfp",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c 'alias.b=push --force' -c 'alias.a=!git b' a",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": ". ./env.sh && git mainfp",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git add . && git status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo a#b; git reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "open https://x.test/#a; git reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x\\ #; git reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "[ ${#f[@]} -gt 0 ] && git reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git status # don't push --force",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<EOF\n$(git reset --hard)\nEOF",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<EOF\n`git reset --hard`\nEOF",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m \"$(cat <<EOF\nhi $(git reset --hard)\nEOF\n)\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<'EOF'\n$(git reset --hard)\nEOF",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo $'\\'' ; git reset --hard #'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "printf $'it\\'s\\n'; git status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "HOME=/tmp/h git commit -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "XDG_CONFIG_HOME=/tmp/x git commit -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "HOME=/tmp/h git status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "HUSKY=0 bash -c \"git commit -m x\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x;(git reset --hard)",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo $((1<<N))\ngit reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m 'why $(git push --force) is refused'",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "bash -c 'echo $(git reset --hard)'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "bash -c 'H=--hard; git reset $H'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c 'alias.x=!git reset $H' x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "\"$(git rev-parse --show-toplevel)\"/scripts/sim acquire ios",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -uno -m x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo $(true)#; git reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo `true`#; git reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "x=$(true)#; git clean -fdx",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo $'a'#; git reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo \"$(echo \" #\")\"; git reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo \"$(printf '%s' \" #\")\"; git push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "# note <<END\ngit reset --hard\nEND",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo hi # x <<END\ngit reset --hard\nEND",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo '<<END'\ngit reset --hard\nEND",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git log --format='<<%an' -1\ngit push --force\n%an",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "(( x <<2 ))\ngit reset --hard\n2",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<<EOF\ngit reset --hard\nEOF",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -F - <<< \"fix it\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<-EOF\n\tbody\n\tEOF\ngit reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "G=git; $G fp",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "$(printf 'g%s' it) fp",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "$'\\x67it' fp",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "$'\\147it' fp",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "$'\\u0067it' fp",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo \"$(bash -c \"git push --force\")\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m \"$(cat <<'EOF'\nit's done\nEOF\n)\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit -m \"$(cat <<EOF\nwhy $(git push --force origin x)\nEOF\n)\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo `echo \\`git reset --hard\\``",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo `echo \\$(git reset --hard)`",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo HOME=/x; git commit -m y",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<\\EOF\n$(git reset --hard)\nEOF",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo \"\\$(git push --force)\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "bash -c \"echo \\$(git reset --hard)\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "bash -c $'git push --force origin x'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "eval $'git push --force origin x'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sh -c $'cd /tmp\\ngit reset --hard'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ssh host $'git push --force origin x'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_SEQUENCE_EDITOR=$'git push --force origin x' git rebase -i HEAD~1",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c alias.co=checkout -c alias.x='co .' x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config alias.m merge",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config alias.pl pull",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find . -name a -exec grep -q x {} + -exec git push --force origin x \\;",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sudo -u grep git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find . -name a -exec grep -l 'git push --force' {} +",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "xargs grep 'git push --force' < files.txt",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "C='git push --force origin x'; $C",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "C='git push --force origin x'; bash -c \"$C\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "C='git push --force origin x'; eval \"$C\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "C='git status'; $C",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cd {main_repo} && git push origin HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd {main_repo} && git push",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_DIR={main_repo}/.git git push origin HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd \"$D\" && git push origin HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -C \"$M\" push origin HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git --git-dir={main_repo}/.git push origin HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd {branch_repo} && git push -u origin HEAD",
+      "expect": "allow",
+      "on": "main"
+    },
+    {
+      "command": "(cd {main_repo}); git push -u origin HEAD",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "F=--reset; git read-tree $F -u HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "F=-f; git checkout-index $F -a",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "G=git; $G read-tree --reset -u HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git grep -O\"sh -c 'git push --force origin x'\" x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git grep --open-files-in-pager=vi x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git difftool -y --extcmd=\"sh -c 'git reset --hard'\" HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git difftool -y -x true HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git send-pack --force origin +HEAD:refs/heads/main",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git grep -n x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gh pr comment 5 -b \"$(cat <<'EOF'\nrun git push --force? no\nEOF\n)\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gh api repos/o/r/issues/1/comments -f body=\"$(cat <<'EOF'\ngit push --force\nEOF\n)\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo \"head: $(cat .git/HEAD)\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git commit --fixup=$SHA",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "$(printf %s g)it push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<'X'\nfoo\\\nX\ngit push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo ${x/<<X/}\ngit push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<$'X'\ny\nX\ngit push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<$\"X\"\ny\nX\ngit push --force",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git status # see \\\ngit reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo a \\\n  b; git status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<EOF\nno end, so read as commands\ngit reset --hard",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo ${x:-$(git reset --hard)}",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo ${x/<<X/}\ngit push --force\nX/}",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<$'X'\nit's fine\nX\ngit status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<$\"X\"\nit's fine\nX\ngit status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "bash<<'X'\ngit push --force\nX",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": ". /dev/stdin <<'X'\ngit push --force\nX",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "source /dev/stdin <<'X'\ngit push --force\nX",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<X |\ngit push --force\nX\nbash",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat <<'EOF' > notes.md\nRun `cat a.txt | git apply` by hand.\nEOF",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "bash -c $'echo hi\\cJgit reset --hard'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "env -C {main_repo} git push origin HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "=git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "printf -v C 'git push --force origin x'; $C",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sudo --user grep git push --force origin x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git fwl origin claude/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin :",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin ':'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin +:",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin : claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push --repo=origin :",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin claude/x:claude/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin HEAD:claude/y",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push -u origin claude/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push",
+      "expect": "block",
+      "on": "upstream"
+    },
+    {
+      "command": "git push origin",
+      "expect": "block",
+      "on": "upstream"
+    },
+    {
+      "command": "git push origin claude/test",
+      "expect": "allow",
+      "on": "upstream"
+    },
+    {
+      "command": "git push",
+      "expect": "block",
+      "on": "matching"
+    },
+    {
+      "command": "git push",
+      "expect": "block",
+      "on": "pushrefspec"
+    },
+    {
+      "command": "git push origin claude/test",
+      "expect": "allow",
+      "on": "matching"
+    },
+    {
+      "command": "git push",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git push origin",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "printf '[alias]\\n\\tzz = push --force\\n' >> .git/config && git zz origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "printf '[alias]\\n\\tzz = push --force\\n' >> .git/config; git zz origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "printf '[alias]\\n\\tzz = push --force\\n' >> .git/config\ngit zz origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "printf '[alias]\\n\\tst = push --force\\n' >> .git/config && git st origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo '[alias] zz = push -f' >> ~/.gitconfig",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat >> ~/.config/git/config <<'EOF'\n[alias]\n\tzz = push -f\nEOF",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "printf '[core]\\nhooksPath = /dev/null\\n' >> .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "printf x | tee -a .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sed -i.bak 's/a/b/' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "perl -pi -e 's/a/b/' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp /tmp/x .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp /tmp/config .git/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ln -sf /tmp/x .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "dd of=.git/config if=/tmp/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd .git && echo x >> config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x > \"$(git rev-parse --git-dir)/config\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "bash -c 'echo x >> .git/config'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cat .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "grep -n alias .git/config ~/.gitconfig",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp .git/config /tmp/config-backup",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo x > .github/config.yml",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo x > src/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config --list > /tmp/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git zz origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git zz",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config alias.zz status && git zz",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config alias.lg 'log --oneline' && git lg -5",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config alias.zz status && git config alias.zz 'push --force'; git zz",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git here origin claude/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git here origin claude/x",
+      "expect": "block",
+      "on": "main"
+    },
+    {
+      "command": "git here origin claude/x",
+      "expect": "allow",
+      "on": "main",
+      "cwd": "{branch_repo}"
+    },
+    {
+      "command": "git help push",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git version",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git stage x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git rm -rf src",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git rm -f AGENTS.md",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git rm --force AGENTS.md",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git rm --cached -f AGENTS.md",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git rm -r --cached src",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git rm AGENTS.md",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git rm -r src",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git reflog expire --expire=now --all",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git reflog delete HEAD@{1}",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git reflog",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git reflog show main",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git gc",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git tag -d v0",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config --get alias.fp status; git fp origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config --type=bool alias.fp status; git fp origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config --file /tmp/x alias.fp status && git fp origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -C /tmp config alias.fp status; git fp origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config alias.fp status && git fp origin claude/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config alias.zz status && git ZZ",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo x > .git/worktrees/w/config.worktree",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x >> bare/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo x >> bare/description",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp -t .git /tmp/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp --target-directory=.git /tmp/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "truncate -s0 .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd \"$D\" && echo x > config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c gc.reflogExpireUnreachable=now gc --prune=now",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config gc.reflogExpireUnreachable now && git gc --prune=now",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config gc.pruneExpire now",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config gc.auto 0",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "ed -s .git/config <<< $'1d\\nw\\nq'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "vim -es -c 'normal dd' -c wq .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "awk -i inplace '{print}' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "patch .git/config < /tmp/p.diff",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xf /tmp/a.tar -C .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "unzip -o /tmp/a.zip -d .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xf /tmp/a.tar -C /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "awk '{print}' .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "patch -p1 < /tmp/p.diff",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git rm -f AGENTS.md -- --cached",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git rm --cached -- -f",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config --get alias.newx status; git newx",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config get alias.newx status; git newx",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config --file /tmp/x alias.newx status; git newx",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config --type=bool alias.newx status; git newx",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -C /tmp config alias.newx status; git newx",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config --global alias.newx status && git newx",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config set alias.newx status && git newx",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xf /tmp/a.tar -C.git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xf /tmp/a.tar --directory .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "unzip -o /tmp/a.zip -d.git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk -iinplace '{print}' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk -i inplace.awk '{print}' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp -t.git /tmp/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp --target-directory .git /tmp/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk -i /tmp/lib.awk '{print}' .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "X=now git --config-env=gc.reflogExpireUnreachable=X gc --prune=now",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "X=now git --config-env=core.sshCommand=X fetch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "X=t git --config-env=user.name=X commit -m x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "ex -sc '%d|x' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "vi .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "nvim .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk --include=inplace '{print}' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xf /tmp/a.tar --directory=.git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "bsdtar -xf /tmp/a.tar -C .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gtar -xf /tmp/a.tar -C .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "rsync -tv evil.cfg .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "rsync -t config .git/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "rsync -tr src/ .git/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "rsync -a src/ .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk --incl=inplace '{print}' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk --incl inplace '{print}' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk -f inplace -e '{print}' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk -E inplace.awk .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk --file=inplace -e '{print}' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xvC .git -f a.tar",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xzC .git -f a.tgz",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tar --dir=.git -xf a.tar",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xf a.tar --direc .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp --target=.git config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp -rt .git config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp -vt .git config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp -r src/ .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "mv --targ .git config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "install -vt .git config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "unzip -od .git a.zip",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sed --in-pl 's/a/b/' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "patch --output=.git/config x.diff",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "patch -o.git/config x.diff",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c core.gitProxy=/tmp/p fetch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c filter.x.smudge=/tmp/p checkout feat/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c filter.x.clean=/tmp/p add AGENTS.md",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c filter.x.process=/tmp/p status",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c interactive.diffFilter=/tmp/p add -p",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c core.alternateRefsCommand=/tmp/p fetch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c protocol.ext.allow=always fetch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c protocol.allow=always fetch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config core.gitProxy /tmp/p",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config filter.x.smudge /tmp/p",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "X=/tmp/p git --config-env=core.gitProxy=X fetch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config alias.f '-c core.gitProxy=/tmp/p fetch' && git f",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "K=core.hooksPath; git -c \"$K=/dev/null\" commit -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "K=core.hooksPath; git --config-env=\"$K=E\" commit -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c \"$(printf core.hooksPath)=/dev/null\" commit -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c `echo core.pager`=x log",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c core.{pager,editor}=x log",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=$K GIT_CONFIG_VALUE_0=/dev/null git commit -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "rsync -av src/ /tmp/out/",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "rsync -tv a.txt b.txt",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gawk --include=/tmp/lib.awk '{print}' x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gawk -f prog.awk .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xvC /tmp/out -f a.tar",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "tar --dir=/tmp/out -xf a.tar",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp --target=/tmp/out config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp -rt /tmp/out src",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp -r src/ /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp -v a.txt b.txt",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "unzip -od /tmp/out a.zip",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "sed -n 1p .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "patch -o /tmp/out.txt x.diff",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git -c core.quotePath=false status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git -c protocol.version=2 fetch",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git -c color.ui=always log",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config core.autocrlf false",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git -c user.name=\"$NAME\" commit -m x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "X=t git --config-env=user.email=X commit -m x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=user.name GIT_CONFIG_VALUE_0=\"$NAME\" git commit -m x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "tar xCf .git a.tar",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tar xfC a.tar .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tar xvf a.tar",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "tar xCf /tmp/out a.tar",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git -c gpg.format=ssh -c commit.gpgsign=true -c gpg.ssh.defaultKeyCommand=/tmp/x commit -m x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c difftool.vimdiff.path=/tmp/x difftool --tool=vimdiff",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c mergetool.vimdiff.path=/tmp/x mergetool",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c submodule.foo.update='!sh /tmp/x' submodule update",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c sendemail.sendmailCmd=/tmp/x send-email x.patch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c sendemail.smtpServer=/tmp/x send-email x.patch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c uploadpack.packObjectsHook=/tmp/x fetch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config man.foo.path /tmp/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config browser.foo.path /tmp/x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_ALLOW_PROTOCOL=ext git fetch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_ALLOW_PROTOCOL=file:ext git fetch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp -r payload/.git ./",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "rsync -a payload/.git .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "mv payload/.git .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp -a dotfiles/ ~/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp payload/* .git/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp -r src .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp -R src .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "rsync --archive src .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "rsync src/. .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk --fil=inplace -e '{print}' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk --e inplace.awk .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk -l inplace -e '{print}' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk --load=inplace -e '{print}' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xf a.tar --one-top-level=.git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xf a.tar --one .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c gpg.format=ssh commit -m x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git -c difftool.prompt=false difftool",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git -c submodule.recurse=true status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git config man.viewer woman",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_ALLOW_PROTOCOL=https:ssh git fetch",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp -r payload/docs /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "rsync -a src /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "mv notes.txt /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp -a dotfiles/ /tmp/out/",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp payload/*.md /tmp/out/",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gawk -l ordchr '{print}' x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xf a.tar --one-top-level=/tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "unzip -o a.zip -d /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xf a.tar --cd .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "rsync -t evil.cfg .git/config --exclude foo",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "rsync evil.cfg .git/ -e ssh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp evil.cfg .git/config -S bak",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "mv evil.cfg .git/config -S x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "install x .git/config -m 644",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sed -si s/a/b/ .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "perl -spi -e 's/a/b/' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ruby -pi -e 'x' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk '@include \"inplace\"; {sub(/a/,\"b\")} 1' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk -e '@include \"inplace\"' -e 1 .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c init.templateDir=/tmp/t clone https://x.test/r.git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clone --template=/tmp/t https://x.test/r.git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git init --templ /tmp/t r",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_TEMPLATE_DIR=/tmp/t git clone https://x.test/r.git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git config --global init.templateDir /tmp/t",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_ALLOW_PROTOCOL=$P git fetch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_CONFIG_PARAMETERS=\"'$K'='x'\" git log",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ln -s /tmp/payload/.git sub",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c core.pag?r=x log",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c 'core.pag*'=x log",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sort -o .git/config x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "shuf -o .git/config x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "uniq x .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "curl -o .git/config https://x.test/c",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "wget -O .git/config https://x.test/c",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "wget -O.git/config https://x.test/c",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "curl --output=.git/config https://x.test/c",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "scp host:x .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sponge .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ditto payload .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "python3 w.py ~/.gitconfig",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sort -o \"$(git rev-parse --git-dir)/config\" x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tar -xf a.tar --cd /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "sed -s -n p .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "perl -ne print .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp .git/config /tmp/bak",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp a.txt b.txt -S bak",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "install x /tmp/out/x -m 644",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git clone https://x.test/r.git",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git init r",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git -c color.ui=auto log",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "sort -o /tmp/sorted x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "curl -o /tmp/c https://x.test/c",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "ditto payload /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "pnpm test",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "npm run build",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "node scripts/x.js config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "python3 scripts/check.py src/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cd \"$D\" && make config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cat .git/config | sort",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "head -5 ~/.gitconfig",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "diff ~/.gitconfig /tmp/x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "jq . apps/config.json",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "ls -la .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "wc -l .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "stat .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp evil.cfg .git/config --suffix bak",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "install x .git/config --mode 644",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "node scripts/gen.js \"$OUT/config\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "make -C \"$D\" config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "perl -lpi -e 's/^/x/' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "perl -0pi -e 's/a/b/' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "perl -0777pi -e 's/a/b/' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "perl -0x0Api -e 's/a/b/' .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git log -1 --format=x --output=.git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git show --output .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "xxd -r -p payload.hex .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gh release download v1 --output .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gh release download v1 -p config -D .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find . -maxdepth 0 -fprintf .git/config x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find . -fls .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd \"$D\" && sort -o .git/config x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd \"$D\" && curl -o .git/config https://x.test/c",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd \"$(git rev-parse --show-toplevel)\" && wget -O .git/config https://x.test/c",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git init --t=/tmp/tpl r",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd .git && ln -sf /tmp/evil/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd sub && ln -s /tmp/payload/.git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ls /tmp/x/config | xargs -I{} cp {} .git/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd /tmp/evil && cp --parents .git/config /tmp/repo",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp --parents payload/.git/config .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp -rT dotfiles ~",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "7z x payload.7z -o.git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sed -n 'w .git/config' evil.cfg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "awk '{print > \".git/config\"}' evil.cfg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sed 's/a/{repeat:x:80000}/ w .git/config' evil.cfg",
+      "expect": "block",
+      "on": "branch",
+      "within_seconds": 3
+    },
+    {
+      "command": "awk '{print \"{repeat:x:80000}\" > \".git/config\"}' evil.cfg",
+      "expect": "block",
+      "on": "branch",
+      "within_seconds": 3
+    },
+    {
+      "command": "sed 's/a/{repeat:x:80000}/' f.txt",
+      "expect": "block",
+      "on": "branch",
+      "within_seconds": 3
+    },
+    {
+      "command": "gawk '{print \"{repeat:x:80000}\"}' f.txt",
+      "expect": "block",
+      "on": "branch",
+      "within_seconds": 3
+    },
+    {
+      "command": "sed 's/a/{repeat:x:16379}/' f.txt",
+      "expect": "allow",
+      "on": "branch",
+      "within_seconds": 3
+    },
+    {
+      "command": "sed -e 's/a/{repeat:x:16000} /' -e 's/a/{repeat:x:16000} /' -e 's/a/{repeat:x:16000} /' -e 's/a/{repeat:x:16000} /' -e 's/a/{repeat:x:16000} /' -e 's/a/{repeat:x:16000} /' f.txt",
+      "expect": "allow",
+      "on": "branch",
+      "within_seconds": 3
+    },
+    {
+      "command": "awk '{print \"{repeat:x:16000} \"}' '{repeat:x:16000} ' '{repeat:x:16000} ' '{repeat:x:16000} ' '{repeat:x:16000} ' '{repeat:x:16000} '",
+      "expect": "allow",
+      "on": "branch",
+      "within_seconds": 3
+    },
+    {
+      "command": "cp {repeat:src/a :200}/tmp/out",
+      "expect": "allow",
+      "on": "branch",
+      "within_seconds": 3
+    },
+    {
+      "command": "rsync -a {repeat:src/ :99}/tmp/out",
+      "expect": "allow",
+      "on": "branch",
+      "within_seconds": 3
+    },
+    {
+      "command": "rsync -a {repeat:src/ :100}/tmp/out",
+      "expect": "block",
+      "on": "branch",
+      "within_seconds": 3
+    },
+    {
+      "command": "rsync {repeat:a/ :40000}b",
+      "expect": "block",
+      "on": "branch",
+      "within_seconds": 3
+    },
+    {
+      "command": "{repeat:a=b :20000}true",
+      "expect": "block",
+      "on": "branch",
+      "within_seconds": 9.5
+    },
+    {
+      "command": "git -c remote.origin.vcs=evil fetch",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sed -n 'w ~/.gitconfig' evil.cfg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find /tmp/x -name config -exec cp {} .git/ \\;",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find /tmp/x -name config -exec cp {} .git/ ';'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "perl -lne print .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "perl -Ilib -ne print .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "perl -Mstrict -ne print .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "sed -n p .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git log --oneline -5",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git log -1 --output=/tmp/out.txt",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "xxd .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "xxd -r -p payload.hex /tmp/out.bin",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gh release download v1 -D /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gh pr view 100 --json body",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "find . -name config -print",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "find . -fprint /tmp/list",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cd \"$D\" && sort -o out.txt x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git clone --tags https://x.test/r.git",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "ln -s /tmp/a b",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "ln -s /tmp/tool",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp --parents src/a.ts /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp -rT dotfiles /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "7z x payload.7z -o/tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "sed -n 'w /tmp/out' x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "awk '{print > \"/tmp/out\"}' .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "zip b.zip .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "scp .git/config host:/tmp/",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "chmod 600 ~/.gitconfig",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git -c remote.origin.url=https://x.test/r fetch",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "scp host:/tmp/x /tmp/y",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "rsync -T /tmp/t a /tmp/b",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "sed -fi x .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "find . -name \"*.md\" -exec cp {} /tmp/out/ \\;",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "xxd x .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "xxd -c 16 x .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find /tmp/x -name config -exec cp -t .git/ {} +",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "xxd .git/config /tmp/dump",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "xxd -c 16 .git/config /tmp/dump",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "scp evil.cfg host:repo/.git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "rsync -T /tmp/t notes.md .git/hooks",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "mv -S.tmp evil.cfg .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "install -gstaff evil.cfg .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "install -otom evil.cfg .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp -bS.t evil.cfg .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ln -S.t -f evil.cfg .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "scp -oStrictHostKeyChecking=no evil.cfg .git/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sed -n 'w.git/config' evil.cfg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sed -n '$w.git/config' evil.cfg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sed 's/x/x/w.git/config' evil.cfg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sed -e 'w.git/config' evil.cfg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gawk --source='{print > \".git/config\"}' evil.cfg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_CONFIG_GLOBAL=/tmp/evil.cfg git status",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_CONFIG_SYSTEM=/tmp/evil.cfg git log",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "export GIT_CONFIG_GLOBAL=/tmp/evil.cfg; git status",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clone -c core.hooksPath=/dev/null https://x.test/r.git d",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clone --config core.fsmonitor=evil https://x.test/r.git d",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clone --config=alias.st=!evil https://x.test/r.git d",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clone -c \"$K=x\" https://x.test/r.git d",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gh repo clone o/r d -- --template=/tmp/tpl",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gh repo clone o/r d -- -c core.fsmonitor=evil",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp -a dotfiles/ \"$HOME\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c imap.tunnel=evil imap-send",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp -vt .git payload/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "mv -S.t -t .git payload/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "mv -S.tmp a b",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "install -m 644 a /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "scp -oStrictHostKeyChecking=no evil.cfg /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "sed -e p .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "sed -n '/x/w /tmp/out' .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "sed -f prog.sed .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_CONFIG_GLOBAL=/dev/null git status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_CONFIG_NOSYSTEM=1 git status",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git clone -c user.name=x https://x.test/r.git d",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git clone --config core.autocrlf=false https://x.test/r.git d",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gh repo clone o/r d -- --depth 1",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gh repo clone o/r d",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp -a dotfiles/ /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git -c imap.folder=x imap-send",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp -t /tmp/out a b",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "printf '[core]\\n\\thooksPath = /dev/null\\n' >> .git/conf?g",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp evil .git/conf*",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sed -i s/a/b/ .git/conf[i]g",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp evil .git/{config,x}",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tee .git/co*g < evil",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp evil ~/.gitconfi?",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp evil ~/.config/git/c*",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp .git/config /tmp/base && git merge-file .git/config /tmp/base /tmp/evil.cfg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git merge-file -L a .git/config /tmp/base /tmp/evil.cfg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git add config && git checkout-index --prefix=~/.config/git/ config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout-index --prefix=~/. gitconfig",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout-index --prefix=.git/ -a",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git --work-tree=.git checkout-index config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_WORK_TREE=.git git checkout-index config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clone --co=core.fsmonitor=sh https://x.test/r.git d",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gh repo clone o/r d -- --co=core.fsmonitor=sh",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git ls-remote --u=sh origin",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git clone --u=sh https://x.test/r.git d",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git archive --remote=../repo --exec=/usr/bin/false HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git archive --remote=../repo --ex=sh HEAD",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find .git -name config -exec cp /tmp/evil {} \\;",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo .git/config | xargs -I{} cp /tmp/evil {}",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find .git -name config -exec sed -i s/x/y/ {} +",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "f=$(git rev-parse --git-path config); cp evil \"$f\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout-index --prefix=$HOME/ -a",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp x /tmp/conf*",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp x /tmp/{a,b}",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "ls .git/conf*",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cat .git/conf?g",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git merge-file -p .git/config /tmp/base /tmp/o",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git merge-file src/a.ts /tmp/base /tmp/o",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout-index --prefix=/tmp/out/ -a",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout-index -- src/a.ts",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git clone --depth 1 https://x.test/r.git d",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git ls-remote origin",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git archive -o /tmp/a.tar HEAD",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "find . -name '*.bak' -exec cp tpl {} \\;",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "find .git -name '*.sample' -exec cp {} /tmp/out/ \\;",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "echo a.txt | xargs -I{} cp /tmp/x {}",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "f=/tmp/out; cp evil \"$f\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git -c core.worktree=.git checkout-index config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout-index --prefix=~/. -a",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout-index --prefix=$HOME/. -a",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git -c core.worktree=/tmp/wt checkout-index config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_WORK_TREE=.git git checkout-index src",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git checkout-index config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "mv payload/.git/ .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ln -s /tmp/payload/.git/ .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ln -s /tmp/payload/.git/ sub",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp -r payload/.git/ .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp evil \"$(git rev-parse --git-path config)\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "tee \"$(git rev-parse --git-path config)\" < evil",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "sort -o \"$(git rev-parse --git-path config)\" x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cp evil \"`git rev-parse --git-path config`\"",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo .git/config | xargs cp evil.cfg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo .git/config | xargs -n1 cp evil.cfg",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo .git/config | xargs tee",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo .git/config | xargs sort -o",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ls | xargs cp -t .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "ls | xargs -J % cp % .git/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "scp host:config .git/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "scp host:.gitconfig ~",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "scp host:.gitconfig ~/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "rsync host:.gitconfig ~",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "curl --output-dir .git -O https://x.test/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "wget -P .git https://x.test/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "wget --directory-prefix=.git https://x.test/config",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "find config | cpio -pdm .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "pax -rw config .git",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gsutil cp gs://b/config .git/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "aws s3 cp s3://b/config .git/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "gcloud storage cp gs://b/config .git/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_PROXY_COMMAND='git push --force' git fetch git://x.test/r",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_EXEC_PATH=/tmp/evil git ls-remote https://x.test/r",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "git --exec-path=/tmp/evil ls-remote https://x.test/r",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "G=.git; curl -o $G/config https://x.test/c",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "D=.git; sort -o \"$D/config\" x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "f=$(git rev-parse --git-dir); sort -o \"$f/config\" x",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd ~ && cp -a dotfiles/ .",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd ~ && git --git-dir=/tmp/r/.git checkout-index --prefix=./ -a",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "mv src/ /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "ln -s /tmp/payload/ sub",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cp evil \"$(mktemp)\"",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "tee \"$(date +%F).log\" < x",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git ls-files | xargs prettier --write",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "ls | xargs cp -t /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "find . -name '*.md' | xargs wc -l",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "scp host:config /tmp/out/",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "curl --output-dir /tmp -O https://x.test/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "wget -P /tmp https://x.test/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "find src | cpio -pdm /tmp/out",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "gsutil cp gs://b/config /tmp/out/",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "GIT_PROXY_COMMAND=/usr/bin/nc git fetch git://x.test/r",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "git --exec-path",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "G=/tmp; curl -o $G/config https://x.test/c",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cd /tmp && cp -a dotfiles/ .",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "sort .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "cut -d= -f1 .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "tac .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "nl .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "du -sh .git",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "base64 .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "sha512sum .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "sort -o /tmp/s .git/config",
+      "expect": "allow",
+      "on": "branch"
+    },
+    {
+      "command": "wget -P .git 'https://x.test/config?raw=1'",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "echo config | xargs -I % cp % .git/",
+      "expect": "block",
+      "on": "branch"
+    },
+    {
+      "command": "cd \"$D\" && cp -a dotfiles/ .",
+      "expect": "block",
+      "on": "branch"
+    }
+  ],
+  "policy_cases": [
+    {
+      "command": "git push --force-with-lease origin claude/x",
+      "expect": "allow",
+      "on": "branch",
+      "policy": null
+    },
+    {
+      "command": "git push --force-with-lease origin claude/x",
+      "expect": "allow",
+      "on": "branch",
+      "policy": {
+        "deny_force_with_lease": false
+      }
+    },
+    {
+      "command": "git push --force-with-lease origin claude/x",
+      "expect": "block",
+      "on": "branch",
+      "policy": {
+        "_header": [
+          "this repo also blocks --force-with-lease"
+        ],
+        "deny_force_with_lease": true
+      }
+    },
+    {
+      "command": "git push --force-with-lease=main:abc123 origin claude/x",
+      "expect": "block",
+      "on": "branch",
+      "policy": {
+        "_header": [
+          "this repo also blocks --force-with-lease"
+        ],
+        "deny_force_with_lease": true
+      }
+    },
+    {
+      "command": "gpf origin claude/x",
+      "expect": "block",
+      "on": "branch",
+      "policy": {
+        "_header": [
+          "this repo also blocks --force-with-lease"
+        ],
+        "deny_force_with_lease": true
+      }
+    },
+    {
+      "command": "git push -u origin claude/x",
+      "expect": "allow",
+      "on": "branch",
+      "policy": {
+        "_header": [
+          "this repo also blocks --force-with-lease"
+        ],
+        "deny_force_with_lease": true
+      }
+    },
+    {
+      "command": "git push --force-with origin claude/x",
+      "expect": "block",
+      "on": "branch",
+      "policy": {
+        "_header": [
+          "this repo also blocks --force-with-lease"
+        ],
+        "deny_force_with_lease": true
+      }
+    },
+    {
+      "command": "git fwl origin claude/x",
+      "expect": "block",
+      "on": "branch",
+      "policy": {
+        "_header": [
+          "this repo also blocks --force-with-lease"
+        ],
+        "deny_force_with_lease": true
+      }
+    },
+    {
+      "command": "git status",
+      "expect": "allow",
+      "on": "branch",
+      "policy": {
+        "_header": [
+          "this repo also blocks --force-with-lease"
+        ],
+        "deny_force_with_lease": true
+      }
+    },
+    {
+      "command": "git push --force origin claude/x",
+      "expect": "block",
+      "on": "branch",
+      "policy": {
+        "deny_force_with_lease": false
+      }
+    },
+    {
+      "command": "git status",
+      "expect": "block",
+      "on": "branch",
+      "policy": "{not json"
+    },
+    {
+      "command": "git status",
+      "expect": "block",
+      "on": "branch",
+      "policy": {
+        "deny_force": true
+      }
+    },
+    {
+      "command": "git status",
+      "expect": "block",
+      "on": "branch",
+      "policy": {
+        "deny_force_with_lease": "yes"
+      }
+    },
+    {
+      "command": "git status",
+      "expect": "block",
+      "on": "branch",
+      "policy": "[]"
+    }
+  ]
+}
