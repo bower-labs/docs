@@ -41,13 +41,13 @@ Today that right covers operational telemetry that is de-identified by construct
 
 ## Where does my data go in transit?
 
-Every call to an AI provider is made **server-to-server from Bower's backend over TLS**. Your browser or device never talks to an AI provider directly. Your stored data stays in the US (us-central1), and speech-to-text and live voice mode run there too. The newest Gemini text and vision models are served from Google's **global endpoint**, which may process a request in another region while it is in flight; the request still stays inside the Vertex AI BAA boundary.
+Every call to an AI provider is made **server-to-server from Bower's backend over TLS**. Your browser or device never talks to an AI provider directly. Our main stores for your workspace content are in the US (the database in us-central1, files and backups in the US multi-region; some logs are kept elsewhere, see [Data residency](/trust-center/sub-processors#data-residency)), and speech-to-text and live voice mode run in us-central1. The newest Gemini text and vision models are served from Google's **global endpoint**, which may process a request in another region while it is in flight; the request still stays inside the Vertex AI BAA boundary.
 
 ## Where is my data stored?
 
 Two different things, kept separate:
 
-- **Your research data** (notes, files, transcripts, embeddings) is stored in **Bower's database and file storage** in Google Cloud's `us-central1` region (Iowa, USA). It stays there until you delete it. See [Data privacy](/trust-center/data-privacy) for retention and deletion.
+- **Your research data** (notes, files, transcripts, embeddings) is stored in **Bower's database and file storage** on Google Cloud in the US: the database in the `us-central1` region (Iowa, USA), and files in the US multi-region. It stays there until you delete it. See [Data privacy](/trust-center/data-privacy) for retention and deletion.
 - **The AI providers** receive your content only to produce a result:
   - **Google Vertex AI**: never used for training. Google keeps a little for short, fixed periods:
     - a prompt its automated abuse checks flag, up to 90 days, which authorized Google staff may review;
@@ -77,7 +77,7 @@ If you work with especially sensitive material (protected health information, co
 
 - **AI processing stays on Google (Vertex AI)**, the provider covered by our signed BAA. Any AI route to a provider without a BAA is **blocked server-side**, and the block is enforced whether or not such a route currently exists.
 - **Content-bearing product analytics are disabled.** Session replay, autocapture, and every other content-bearing analytics capture are off; the analytics events that remain carry only event names and metadata. AI quality monitoring continues, at a BAA-covered provider, as described above.
-- **External sharing is disabled**: no new public share links.
+- **External sharing is disabled**: no new public share links, and existing ones stop working.
 - **Connectors, external AI app access, and literature lookups are unavailable**, because each sends content to a third party without a BAA.
 - **Word document conversion happens inside Bower** rather than at a third-party service.
 

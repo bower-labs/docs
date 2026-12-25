@@ -94,7 +94,15 @@ Restoring needs edit access to the item. Nothing moves when a restore is refused
 
 ## What happens when a call fails?
 
-A failed call carries a code, such as `NOT_FOUND`, `LINK_CAP_EXCEEDED`, or `RESTORE_PARENT_FIRST`, and a well-behaved app tells you what went wrong instead of retrying blindly. Each item holds at most 20 links, counting the ones Bower suggests. Transcription uses your workspace's transcription minutes for the billing period.
+A failed call carries a code, such as `NOT_FOUND`, `LINK_CAP_EXCEEDED`, or `RESTORE_PARENT_FIRST`, and a well-behaved app tells you what went wrong instead of retrying blindly. Each item holds at most 20 links, counting the ones Bower suggests.
+
+## What does a connected app use up?
+
+- **AI chats.** Each long document, batch of notes with one Bower writes, or new instrument with a make or model (Bower looks it up online) counts as one chat.
+- **Text extractions.** Turning an image or PDF into a note can use your workspace's text extraction allowance.
+- **Transcription minutes.** Transcription uses your workspace's minutes for the billing period.
+
+There is also an hourly limit on how much of this work your connected apps can start for you in a workspace: long documents, batches of notes, instrument lookups, and files processed in the background. Past it, the call fails with `EXTERNAL_PAID_WORK_LIMIT`, nothing is started, and the message says when to try again.
 
 ## Privacy and security
 
