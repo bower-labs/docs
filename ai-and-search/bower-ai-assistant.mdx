@@ -95,11 +95,13 @@ The check catches most such instructions, not every one, so read what Bower repo
 
 ## When Bower marks values it can't trace
 
-In chat, Bower checks the measured values in each reply, such as concentrations, yields, temperatures and percentages, against everything it read or you typed in the conversation. When a reply states two or more values that appear in none of them, Bower adds a note at the end that names those values. A value Bower calculated without running code, converted to another unit or recalled from memory is named too, because it can't be matched to a source.
+In chat, Bower checks the measured values in each reply, such as concentrations, yields, temperatures and percentages, against what it read in the conversation and what you typed or said. When two or more match nothing there, the reply ends with a note: *"Bower calculated or supplied these values; they were not read or typed in this conversation"*. The note names up to five of them and counts the rest.
 
-When you see the note, open the note, file or protocol the values should come from and check them before you use them. If they belong in a note, ask Bower to read that item first, for example *"read my PCR run note, then summarize the yields"*.
+The note doesn't mean a value is wrong. A value Bower worked out without running code, converted to another unit or recalled from general knowledge is named too, and so is an old value you have since corrected.
 
-Bower doesn't add the note when the conversation includes an image or a file attached directly to a message, because it can't match values against what it saw there. Read values from attachments with the same care. Live agent mode isn't checked.
+When you see the note, check the working, or open the note, file or protocol the values should come from, before you use them. If they belong in a note, ask Bower to read it first, for example *"read my PCR run note, then summarize the yields"*.
+
+Bower leaves the note out once the conversation includes an image, a PDF, a recording or an Office file with pictures attached in chat, because it can't match values against what it saw or heard there. Check values from those files yourself. Live agent mode isn't checked.
 
 ## Bower or search?
 
