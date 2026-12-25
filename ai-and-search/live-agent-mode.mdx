@@ -3,7 +3,7 @@ title: "Live agent mode"
 description: "A real-time voice and video conversation with Bower, from the Bower app, your phone's browser, or Bower Glasses, and where the notes and captures you make in it are saved."
 ---
 
-Live agent mode is a spoken conversation with Bower while you work. Talk through an experiment, ask follow-up questions, or run a protocol step by step without typing. With video on, Bower sees what your camera sees, so you can ask *"What's the reading on that display?"* or *"Does this sample look contaminated to you?"* Bower responds to what it sees only when you ask, or when you've set a [visual watcher](#visual-watchers).
+Live agent mode is a spoken conversation with Bower while you work. Talk through an experiment, ask follow-up questions, or run a protocol step by step without typing. With video on, Bower sees what your camera sees, so you can ask *"What's the reading on that display?"* or *"Does this sample look contaminated to you?"* Bower responds to what it sees only when you ask. It can't watch the camera and tell you later when something happens.
 
 Live runs on your phone and on [Bower Glasses](/bower-glasses/overview), not on a computer.
 
@@ -222,15 +222,3 @@ Ask for a note during a run ([phrases](/ai-and-search/voice-commands-by-device#i
 | That the note is about the run as a whole, such as *"A note on the whole run: the incubator ran warm all week"* | **Run analysis** |
 
 Bower doesn't bring these notes up on later runs, so if a change should apply every time, edit the protocol.
-
-## Visual watchers
-
-Ask Bower to react when it sees something, in any live session: *"Let me know when the gel turns pink"*, *"Alert me if my hand touches the bench"*. Bower confirms, checks the camera every few seconds, and speaks your response when it sees a clear match. Nothing is saved when a watcher fires.
-
-- **Up to 3 watchers per session.** Clear one with *"stop watching for the gel"*.
-- **About 15 seconds between repeats** of the same watcher, so a cue that stays in view doesn't fire constantly.
-- **Watchers end with the session.** Set them again next time.
-- **Watchers add cost while active**, so clear them when you're done.
-- Ask *"what are you watching for?"* to hear the active watchers and how often each has fired.
-
-Watchers work best with concrete, visible cues, such as *"the centrifuge display reaching 10000 rpm"*. They don't work for abstract targets (*"good things"*), your intentions (*"when I'm done"*), or a readout that isn't in view of the camera.
