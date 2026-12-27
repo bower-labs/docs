@@ -11,7 +11,8 @@ Mixed batches are fine, so you don't need to sort files by type before you uploa
 
 | File type | What Bower does |
 | --- | --- |
-| Word documents (.docx, .doc) | Converted to an editable note. Tables, text color and highlighting are kept. |
+| Word documents (.docx) | Converted to an editable note. Tables, text color and highlighting are kept. |
+| Old Word documents (.doc) | Saved as an attachment you can download. Bower can't read this format. To get a note, open the file in Word, save it as .docx, and upload that copy. |
 | Voice recordings and audio (.m4a, .mp3, .wav, .aac, .flac, .ogg) | Transcribed into a note, with scientific vocabulary recognition. |
 | Plain text and Markdown (.txt, .md) | Read directly into a note. |
 | Images (.jpg, .png, .heic, .webp, .tiff and more) | Bower reads text, tables, equations and figure regions. If it finds text, it creates an editable note. A photo or figure with no text stays an attachment, searchable by its AI-generated description. |
@@ -49,7 +50,7 @@ Already keep your notes in OneNote? Use the link in the import dialog to set up 
 
 ## Importing into the protocol library
 
-When you import from the protocol library, Word documents, text files and audio recordings become protocols, with steps Bower reads from their text or transcript. Images with text become notes, and every other file type is saved as an attachment.
+When you import from the protocol library, Word documents (.docx), text files and audio recordings become protocols, with steps Bower reads from their text or transcript. Images with text become notes, and every other file type is saved as an attachment.
 
 ## After import
 

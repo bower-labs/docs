@@ -53,9 +53,11 @@ Native [spreadsheets](/organisation/spreadsheets#restricted-mode) work in Restri
 
 #### Word (.docx) imports
 
-Outside Restricted mode, Bower converts Word documents using a third-party conversion service. That service has no BAA, so in Restricted mode your .docx is never sent to it; Bower converts the file itself. Legacy .doc files are the one exception: they are converted via Google Workspace, which is covered by a separate signed BAA, so they too stay inside a BAA boundary.
+Outside Restricted mode, Bower converts Word documents using a third-party conversion service. That service has no BAA, so in Restricted mode your .docx is never sent to it; Bower converts the file itself.
 
 The import still works. Text, headings, lists, and tables come across as usual. What you lose is **embedded images**: pictures inside the Word file are not imported. Bower adds a short note at the top of the imported document explaining this, so an image-less note is never a mystery. The original file stays attached, so nothing is lost; you can open it if you need the figures.
+
+Bower doesn't convert old Word (.doc) files in any workspace, so they aren't sent to a conversion service.
 
 ## Enabling Restricted mode
 

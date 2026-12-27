@@ -13,7 +13,7 @@ This page covers services that process data **inside Bower**. Cookies and tags o
 
 For most providers, the DPA is **incorporated by reference** into the vendor's commercial terms: when we accept those terms to use the service, the DPA's data-protection obligations (including GDPR Standard Contractual Clauses for international transfers, UK/Swiss equivalents, and CCPA/CPRA) apply automatically, with no separate signature required. Where a provider offers a separately executed DPA, we link it next to the service below.
 
-Separately, **HIPAA** protections require a signed Business Associate Agreement (BAA). Only providers with a signed BAA (currently Google Cloud, Google Workspace, and Langfuse in its HIPAA region) may process content for workspaces in **[Restricted mode](/trust-center/hipaa-compliance)**; every other provider on this page is blocked server-side for those workspaces. LiveKit, which carries [calls](#calls), has been covered by a BAA since December 2026, but calls are not yet offered in Restricted mode. PostHog also signed a BAA with us in October 2026, and since November 2026 we rely on it. It does not cover PostHog's own AI features, which we use, so PostHog still receives behavior data only (event names and metadata), never your content, from any workspace, Restricted or not. A BAA with Amazon Web Services has been in place since November 2026 and covers account email, which carries no research content either.
+Separately, **HIPAA** protections require a signed Business Associate Agreement (BAA). Only providers with a signed BAA (currently Google Cloud, and Langfuse in its HIPAA region) may process content for workspaces in **[Restricted mode](/trust-center/hipaa-compliance)**; every other provider on this page is blocked server-side for those workspaces. LiveKit, which carries [calls](#calls), has been covered by a BAA since December 2026, but calls are not yet offered in Restricted mode. PostHog also signed a BAA with us in October 2026, and since November 2026 we rely on it. It does not cover PostHog's own AI features, which we use, so PostHog still receives behavior data only (event names and metadata), never your content, from any workspace, Restricted or not. A BAA with Amazon Web Services has been in place since November 2026 and covers account email, which carries no research content either.
 
 ## Infrastructure & hosting
 
@@ -49,9 +49,8 @@ Voice transcription runs entirely on Google. Gemini on Vertex AI handles it by d
 | Service | Purpose | Data processed | Location |
 |---------|---------|---------------|----------|
 | [Tiptap](https://tiptap.dev/privacy-policy) | Converts uploaded Word (.docx) files into Bower documents, preserving formatting and embedded images. | The contents of the Word file you upload | EU |
-| [Google Workspace (Drive API)](https://cloud.google.com/terms/cloud-privacy-notice) ([DPA](https://cloud.google.com/terms/data-processing-addendum)) | Converts legacy Word (.doc) files to .docx. The file is converted, exported, and then deleted. File names are not sent. | The contents of the legacy .doc file you upload | US |
 
-Google Workspace is covered by a **separate signed BAA** (executed July 2026), distinct from the Google Cloud BAA. Legacy .doc conversion is not routed through the Restricted-mode egress gate, so this row is the record that the sub-processor handling it is BAA-covered.
+**Removed 27 December 2026, Google Workspace (Drive API).** Google Workspace was previously listed here because Bower used Google Drive to convert old Word (.doc) files to .docx. Bower no longer converts .doc files, and no longer sends them to Google Drive.
 
 Word imports in **Restricted-mode workspaces never reach Tiptap**; Bower converts those files itself, and embedded images are not imported. This is enforced server-side. See [HIPAA compliance](/trust-center/hipaa-compliance) for the full list of what changes in Restricted mode.
 
