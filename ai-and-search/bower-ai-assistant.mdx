@@ -3,7 +3,7 @@ title: "Bower: your AI assistant"
 description: "Ask Bower anything about your workspace: search, summarize, compare, create, and organize."
 ---
 
-Bower is the AI assistant built into your workspace. It can read, search, create and organize your notes, collections and attachments, and search the literature and the web. Every answer cites its sources.
+Bower is the AI assistant built into your workspace. It can read, search, create and organize your notes, collections and attachments, and search the literature and the web.
 
 What Bower can change for you depends on your [workspace role](/workspaces-and-account/permissions-overview#workspace-roles). Guests can ask it questions but can't have it change anything.
 
@@ -13,7 +13,7 @@ What Bower can change for you depends on your [workspace role](/workspaces-and-a
 | --- | --- |
 | **Find** anything in your workspace, including voice transcripts, text extracted from photos, and imported files | *"Show me pH readings from last month"*, *"Find my notes on sample batch 14"* |
 | **Find photos by place**, using where they were taken, even untitled ones ([unless locations are hidden](/workspaces-and-account/photo-locations)) | *"Find the photos I took at the field site in Bali"* |
-| **Search the literature and the web**, across the [13 public sources](/integrations/connectors#13-always-on-sources-no-setup) | *"What's the latest research on coral alkalinity tolerance?"*, *"What did Jane Smith publish in 2025?"* |
+| **Search the literature and the web**, using [public sources](/integrations/connectors#13-always-on-sources-no-setup) | *"What's the latest research on coral alkalinity tolerance?"*, *"What did Jane Smith publish in 2025?"* |
 | **Look up a record** for a gene, protein, compound or structure in public biology databases | *"What's the resolution of PDB 1TUP?"* |
 | **Follow a citation trail** from papers you already know: the papers they cite and the papers that cite them, ranked by how closely connected they are | *"I'm reading these three papers. What else should I be reading?"* |
 | **Summarize** one or more notes | *"Summarize this week's observations"* |
@@ -27,13 +27,13 @@ What Bower can change for you depends on your [workspace role](/workspaces-and-a
 | **Create an invite link** (owners and admins) | *"Create an invite link for the lab"* |
 | **Update your profile**: display name or ORCID iD | *"Save my ORCID 0000-0001-2345-6789"*, *"Clear my ORCID iD"* |
 
-When you save an ORCID iD in chat, Bower checks it against ORCID's public record, the same check the [Profile tab](/workspaces-and-account/manage-account#add-your-orcid-id) runs, and replies with the name it found so you can confirm it's yours. With an iD saved, Bower draws on your publication list when you ask about your own work.
+When you save an ORCID iD in chat, Bower replies with the name on that ORCID record so you can confirm it's yours. See [Add your ORCID iD](/workspaces-and-account/manage-account#add-your-orcid-id).
 
 Ask for a protocol in chat with no protocol open or in context, and Bower creates a new one at the top level of your workspace. With several protocols in context, Bower doesn't guess: it names them and asks which one you mean.
 
 When a captured value falls outside the expected range for a protocol parameter, Bower flags it after capture, explains why, and asks what you'd like to do.
 
-The **Public sources** switch in the [connector picker](/integrations/connectors#picking-which-connectors-are-active-in-a-chat) turns all public sources off for every message until you turn it back on.
+To keep Bower off the public sources, use the **Public sources** switch in the [connector picker](/integrations/connectors#picking-which-connectors-are-active-in-a-chat).
 
 ## Citations
 
@@ -46,7 +46,7 @@ Bower places a numbered marker such as **[1]** after each claim it draws from a 
 
 Bower chat is in the right-hand panel. Ask in plain language. To focus Bower on particular items, select notes or collections as **context chips** before you ask.
 
-While Bower works, a line above the reply describes what it is doing, such as *Searching notes…* or *Looking up your publications on ORCID…*, so you can tell whether it is still searching or waiting on an outside service.
+While Bower works, a line above the reply describes what it is doing, such as *Searching notes…* or *Looking up your publications on ORCID…*.
 
 You don't have to wait for a reply to finish. While Bower is answering, you can open an earlier conversation with **Previous conversations** or start one with **New conversation**. A message tells you Bower is still answering in the conversation you left; the reply is there when you go back. The one exception is while files you attached are still uploading: both controls stay unavailable until your message has been sent.
 
@@ -82,8 +82,8 @@ For a spoken back-and-forth with video, use [live agent mode](/ai-and-search/liv
 ## What Bower won't do
 
 - Act on your data without permission. It suggests; you confirm.
-- Open a web link without asking after its safety check blocked something. Bower usually opens the links it finds straight away. But if, earlier in the same answer, it blocked a source that tried to give it instructions (see below), it shows you the full address of any link it then wants and waits for **Open link** before visiting it. The Bower mobile app can't show this prompt yet, so there Bower tells you which link it wanted instead: paste it into a new message, or approve it from Bower on the web.
-- Go online in a [Restricted mode](/trust-center/hipaa-compliance) workspace. There, Bower doesn't search the web, look up public research databases or open links, and it tells you so. It answers from your workspace instead.
+- Open a web link without asking once it has [withheld a source](#when-bower-withholds-a-source) in the same answer. It shows you the link's full address and waits for **Open link**. The Bower mobile app can't show this prompt yet, so there Bower names the link instead: paste it into a new message, or approve it from Bower on the web.
+- Go online in a [Restricted mode](/trust-center/hipaa-compliance) workspace. There, Bower doesn't search the web, look up public research databases or open links. It tells you so and answers from your workspace.
 - Present AI-extracted values as verified fact. It shows confidence where relevant.
 - Interrupt a capture in progress. It waits until you've stopped recording before offering observations.
 
@@ -91,7 +91,7 @@ For a spoken back-and-forth with video, use [live agent mode](/ai-and-search/liv
 
 In chat, when Bower searches the web, opens a web page, reads a file from your workspace or opens a document from a connected app, it first checks the text for instructions aimed at the assistant, such as hidden text telling it to ignore your request or send your notes elsewhere. If it finds any, Bower doesn't use that source. It tells you the source was blocked by its content safety check and answers from everything else. Your own notes and protocols, files you attach directly to a message, and live agent mode aren't checked.
 
-The check catches most such instructions, not every one, so read what Bower reports from an outside source with the care you would give the source itself. Now and then a legitimate source is blocked, most often a page that quotes such instructions, like an article about AI security. If you need it, open the source yourself and paste the parts you need into the chat, and use the thumbs down on the reply to tell us.
+The check doesn't catch every such instruction, so read what Bower reports from an outside source with the care you would give the source itself. It can also block a legitimate source, such as an article about AI security that quotes such instructions. If you need it, open the source yourself and paste the parts you need into the chat, and use the thumbs down on the reply to tell us.
 
 ## When Bower marks values it can't trace
 
@@ -105,6 +105,6 @@ Bower leaves the note out once the conversation includes an image, a PDF, a reco
 
 ## Bower or search?
 
-Use [search](/ai-and-search/hybrid-search) to find a note or file you know exists. Use Bower to answer a question, summarize, compare, research the literature, or make changes, with an answer that cites its sources.
+Use [search](/ai-and-search/hybrid-search) to find a note or file you know exists. Use Bower to answer a question, summarize, compare, research the literature, or make changes.
 
 To rate a reply, use the thumbs up or down beneath it; see [Feedback](/workspaces-and-account/feedback).
