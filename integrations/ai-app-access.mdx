@@ -76,7 +76,7 @@ A Bower webhook never carries a file or a download link. When a capture is ready
 
 ### How do I read the steps in a protocol?
 
-Your app reads a [protocol](/organisation/protocols) with `get_protocol`: its sections, steps, and amounts in one call. It can change the protocol's title and tags, but not its steps. A protocol's text is generated from its steps, so an edit to that text is refused with `PROTOCOL_TEXT_IS_GENERATED`. Edit the steps in the Bower app.
+Your app reads a [protocol](/organisation/protocols) with `get_protocol`: its sections, steps, and amounts in one call. In a draft, it can also add, change, move, and delete steps, attach a saved photo or video to a step, and fill in sections such as **Safety**. Two changes are made in the Bower app: the text of a step that holds amounts, lists, tables, or formatting, and anything in an approved version, which needs [a new version](/organisation/protocols#how-do-versions-and-approval-work) first.
 
 ### How do I see who ran a protocol?
 
