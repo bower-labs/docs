@@ -13,7 +13,7 @@ All data between your browser and Bower's servers is encrypted using TLS. This i
 
 - Every API request and response
 - File uploads and downloads
-- Real-time WebSocket connections
+- Real-time connections
 - Voice and video streams in live agent mode
 
 Every connection to Bower's infrastructure is served over TLS.
@@ -26,18 +26,17 @@ All data at rest is encrypted using AES-256:
 - **File storage**: all uploaded files (images, audio, PDFs, documents) are encrypted at rest.
 - **Backups**: database backups are encrypted automatically.
 
-Encryption keys are managed by the cloud infrastructure and are not accessible to application code.
+Encryption keys are managed by our cloud provider.
 
 ## Workspace isolation
 
 Bower is multi-tenant: your data lives in a shared, encrypted database where every workspace's data is isolated at the data layer, not just in the UI.
 
-- Queries for your workspace's data are automatically scoped to it by a shared data-access layer, rather than that check being added route by route.
-- Workspace membership is verified on every request before any data is returned.
-- Files are stored in workspace-scoped paths and are only accessible via time-limited signed URLs (24-hour expiry).
+- Access is checked on every request, before any data is returned.
+- Files belong to a single workspace, and the links that open them expire.
 - Bower and search are scoped to your current workspace.
 
-This scoping is applied automatically in that shared layer, so it isn't something a developer has to remember to add on each new query. Separately, the endpoints that expose an individual note or project are covered by an automated test that fails our build if their access check is missing, so that protection can't be dropped by adding a new route.
+Automated tests also cover the access checks on individual notes and projects.
 
 ## Authentication and access control
 
@@ -109,7 +108,7 @@ Backups take a little longer to catch up. Purged files are fully erased from fil
 - **Deleting your account** permanently removes:
   - Your profile information (email, name)
   - Your workspace memberships and OAuth integrations
-  - Your Firebase authentication record
+  - Your sign-in record
   - Workspaces where you are the sole member (and all content and files within)
 
   **In shared workspaces** (where other members exist), your notes, files, and collections are kept for the team, and a workspace admin takes over administering them; ownership does not change. Only your membership is removed. Audit logs are anonymized (the record of what happened is preserved, but your identity is removed).

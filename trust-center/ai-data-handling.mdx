@@ -11,7 +11,7 @@ The binding commitments are in the [Terms of Service](https://bowerlabs.ai/terms
 
 - **We do not use your identifiable content to train AI models.** Not ours, not anyone's.
 - **Our providers are contractually barred from training on it too.** Those are two separate commitments; see below.
-- **Almost all AI processing runs on Google Vertex AI**, covered by our signed Business Associate Agreement.
+- **Almost all AI processing runs on Google Cloud**, covered by our signed Business Associate Agreement.
 - **AI quality monitoring retains request and response text** for a limited period. That is the one thing on this page most people do not expect, so it has its own section.
 - AI runs on **content you capture, as part of features you can see**, including automatic steps like note titles, text extraction from uploads, and search indexing. It is never used for anything unrelated to the product in front of you.
 
@@ -21,9 +21,9 @@ For the authoritative, always-current list of every service that processes data 
 
 | Provider | What it is used for | Location | Covered by our BAA? |
 |----------|--------------------|----------|---------------------|
-| **Google Vertex AI** (Gemini, Speech-to-Text, embeddings) | Every AI feature: Bower chat, voice transcription, photo and OCR text extraction, PDF and attachment understanding, semantic search embeddings, live voice and video mode, and every AI classifier | US; global endpoint for some models | **Yes** |
+| **Google Cloud** | Every AI feature: chat, transcription, text extraction, document understanding, search, and live voice and video | US; some requests may be processed elsewhere | **Yes** |
 
-**Every AI feature in Bower routes to Google Vertex AI**, which is covered by a signed Business Associate Agreement (BAA). That is true for all customer workspaces, not only those in [Restricted mode](/trust-center/hipaa-compliance): Restricted mode adds the other protections described below, but AI inference is already inside the BAA boundary everywhere.
+**Every AI feature in Bower runs on Google Cloud**, which is covered by a signed Business Associate Agreement (BAA). That is true for all customer workspaces, not only those in [Restricted mode](/trust-center/hipaa-compliance): Restricted mode adds the other protections described below, but AI inference is already inside the BAA boundary everywhere.
 
 ## Is my data used to train AI models?
 
@@ -31,7 +31,7 @@ There are two separate claims here and they protect different things. Both are t
 
 **1. Bower does not train on your identifiable data.** We will not use identifiable customer content to train, fine-tune, benchmark, or otherwise develop any AI model, including our own. This is a commitment in the [Terms](https://bowerlabs.ai/terms).
 
-**2. Our provider does not train on it either.** Google does not use Vertex AI inputs or outputs to train its models, and we require any AI provider that receives your content to be contractually barred from training on it.
+**2. Our provider does not train on it either.** Google does not train its models on what Bower sends it or on the answers, and we require any AI provider that receives your content to be contractually barred from training on it.
 
 ### What about de-identified data?
 
@@ -41,19 +41,19 @@ Today that right covers operational telemetry that is de-identified by construct
 
 ## Where does my data go in transit?
 
-Every call to an AI provider is made **server-to-server from Bower's backend over TLS**. Your browser or device never talks to an AI provider directly. Our main stores for your workspace content are in the US (the database in us-central1, files and backups in the US multi-region; some logs are kept elsewhere, see [Data residency](/trust-center/sub-processors#data-residency)), and speech-to-text and live voice mode run in us-central1. The newest Gemini text and vision models are served from Google's **global endpoint**, which may process a request in another region while it is in flight; the request still stays inside the Vertex AI BAA boundary.
+Bower sends content to an AI provider from its own servers, over an encrypted connection. Your browser or device never talks to an AI provider directly. Our main stores for your workspace content are in the US (some logs are kept elsewhere, see [Data residency](/trust-center/sub-processors#data-residency)). Some AI requests may be processed in another region while they are in flight; they stay covered by our BAA.
 
 ## Where is my data stored?
 
 Two different things, kept separate:
 
-- **Your research data** (notes, files, transcripts, embeddings) is stored in **Bower's database and file storage** on Google Cloud in the US: the database in the `us-central1` region (Iowa, USA), and files in the US multi-region. It stays there until you delete it. See [Data privacy](/trust-center/data-privacy) for retention and deletion.
+- **Your research data** (notes, files, transcripts) is stored in **Bower's database and file storage** on Google Cloud in the US. It stays there until you delete it. See [Data privacy](/trust-center/data-privacy) for retention and deletion.
 - **The AI providers** receive your content only to produce a result:
-  - **Google Vertex AI**: never used for training. Google keeps a little for short, fixed periods:
+  - **Google Cloud**: never used for training. Google keeps a little for short, fixed periods:
     - a prompt its automated abuse checks flag, up to 90 days, which authorized Google staff may review;
     - when an answer uses Google Search, the request and answer, up to 3 days;
     - a live voice session's state, up to 24 hours, so a dropped connection can pick up where it left off;
-    - a cache of recent prompts, in memory only, up to 24 hours.
+    - a temporary cache of recent prompts, up to 24 hours.
 
 ## AI quality monitoring, and what it retains
 
@@ -67,21 +67,21 @@ To be explicit about what this is and is not:
 - It is **not** de-identified data, and it is **not** used under the de-identified-data right described [above](#what-about-de-identified-data).
 - It is **not** used to train, fine-tune, or benchmark any model.
 
-These records are **deleted after 365 days**. That is a retention policy we configure and the service enforces on its own nightly sweep, judged on when each record was created rather than on when we last looked at it. Until September 2026 we could only tell you how far back our own access reached; now we can tell you when the records go.
+These records are **deleted after 365 days**. The period runs from when each record was created.
 
-**This applies to Restricted-mode workspaces too, and that changed in September 2026.** Restricted mode previously blocked this capture entirely, because the observability service had no BAA. It now has a signed BAA and runs in that provider's dedicated HIPAA region, so the capture sits inside the same boundary as every other Restricted-mode control rather than being excluded from it. Capture of request and response text is controlled by a platform-level setting that Bower operates; there is no per-workspace toggle today, and Restricted mode no longer turns it off. The provider's agreement status and processing location are recorded on the [sub-processor list](/trust-center/sub-processors).
+**This applies to Restricted-mode workspaces too.** The provider is covered by a signed BAA, so these records stay inside the same boundary as the other Restricted-mode controls. There is no per-workspace setting to turn it off.
 
 ## Locking it down further
 
 If you work with especially sensitive material (protected health information, confidential or unpublished research, trade secrets, regulated data), enable **[Restricted mode (HIPAA-ready)](/trust-center/hipaa-compliance)** on the workspace. It enforces the strictest controls:
 
-- **AI processing stays on Google (Vertex AI)**, the provider covered by our signed BAA. Any AI route to a provider without a BAA is **blocked server-side**, and the block is enforced whether or not such a route currently exists.
+- **AI processing stays on Google Cloud**, covered by our signed BAA. AI providers without a BAA are **blocked**.
 - **Content-bearing product analytics are disabled.** Session replay, autocapture, and every other content-bearing analytics capture are off; the analytics events that remain carry only event names and metadata. AI quality monitoring continues, at a BAA-covered provider, as described above.
 - **External sharing is disabled**: no new public share links, and existing ones stop working.
 - **Connectors, external AI app access, and literature lookups are unavailable**, because each sends content to a third party without a BAA.
 - **Word document conversion happens inside Bower** rather than at a third-party service.
 
-These restrictions are enforced by middleware and cannot be bypassed from the app. Restricted mode is HIPAA-ready, and the same controls are useful for anyone who wants their workspace inside the tightest possible boundary.
+These restrictions are enforced on our servers and cannot be bypassed from the app. Restricted mode is HIPAA-ready, and the same controls are useful for anyone who wants their workspace inside the tightest possible boundary.
 
 Bower acts as a **Business Associate** under HIPAA, not a Covered Entity. If you will place PHI in Bower you need a signed BAA with us, and you should enable Restricted mode on that workspace: it is how these controls are enforced.
 

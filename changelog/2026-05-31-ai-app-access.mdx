@@ -29,8 +29,7 @@ your Bower account and, if you belong to more than one workspace, pick which one
 to grant the client access to. Bower issues tokens and redirects you back to the
 client. The whole flow takes under a minute.
 
-Tokens are issued and rotated by WorkOS AuthKit, Bower's identity partner.
-Refresh tokens rotate automatically, so long-running client sessions stay
+Tokens are issued by Bower's identity provider and renew automatically, so long-running client sessions stay
 connected without re-authorisation. Bower stores no credentials of its own.
 
 Workspace isolation is server-enforced on every request — a token scoped to
@@ -40,7 +39,7 @@ both.
 ## Privacy
 
 - Bower never sees your AI client's credentials. Only OAuth tokens are exchanged.
-- Tokens are issued and rotated by WorkOS AuthKit. Bower stores no access tokens.
+- Bower stores no access tokens.
 - Workspace isolation is server-enforced — valid tokens for one workspace never
   surface data from another.
 

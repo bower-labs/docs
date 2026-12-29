@@ -195,7 +195,7 @@ Connecting a tool lets Bower _search_ it in place. Importing is different: it ma
   </Accordion>
 
   <Accordion title="OAuth tokens never live in Bower">
-    Access tokens are held by our managed gateway (Composio). Bower stores only an opaque connection ID.
+    Access tokens are held by our connector provider, not by Bower.
   </Accordion>
 
   <Accordion title="Searches respect provider permissions">
@@ -207,11 +207,11 @@ Connecting a tool lets Bower _search_ it in place. Importing is different: it ma
   </Accordion>
 
   <Accordion title="Disconnecting actually disconnects">
-    Click Disconnect and the connection is revoked at the gateway; the token is destroyed. Items previously saved into your knowledge base stay put.
+    Click Disconnect and the connection is revoked and its token is destroyed. Items previously saved into your knowledge base stay put.
   </Accordion>
 
   <Accordion title="Restricted-mode workspaces can't use connectors yet">
-    Our gateway provider's BAA isn't signed. Connectors are blocked in Restricted-mode workspaces, enforced server-side, until that's in place.
+    Our connector provider's BAA isn't signed. Connectors are blocked in Restricted-mode workspaces until that's in place.
   </Accordion>
 </AccordionGroup>
 
