@@ -42,7 +42,7 @@ When you use AI features (Bower chat, voice transcription, photo text extraction
 
 Voice transcription runs entirely on Google. Gemini on Vertex AI handles it by default, and if that call fails Bower retries automatically on Google Cloud Speech-to-Text. Both are covered by our Google Cloud BAA, so transcription stays inside the same boundary for every workspace, Restricted mode or not.
 
-**Removed 2 September 2026, OpenAI.** OpenAI (`gpt-4o-transcribe`) was previously listed here as a voice-transcription fallback for workspaces not in Restricted mode. It has been retired: Bower no longer has a model route, a network route, or configured credentials for OpenAI, and no audio or transcript is sent to it. With it gone, every AI provider Bower sends your content to is covered by our Google Cloud BAA.
+**Removed 2 September 2026, OpenAI.** OpenAI (`gpt-4o-transcribe`) was previously listed here as a voice-transcription fallback for workspaces not in Restricted mode. It has been retired, and no customer content is sent to OpenAI. Bower's own team is testing an OpenAI voice for Live, only in Bower's own workspaces; customers can't use it. Every AI provider Bower sends your content to is covered by our Google Cloud BAA.
 
 ## Document conversion
 
