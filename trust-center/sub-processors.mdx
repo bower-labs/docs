@@ -39,7 +39,7 @@ When you use AI features (Bower chat, voice transcription, photo text extraction
 |---------|---------|---------------|----------|
 | [Google AI (Gemini, Vertex AI)](https://cloud.google.com/terms/cloud-privacy-notice) | AI chat (Bower), live voice/video mode, voice note transcription (primary), OCR/image text extraction, text embeddings, semantic memory | Text, images, audio, video streams | US |
 | [Google Cloud Speech-to-Text](https://cloud.google.com/terms/cloud-privacy-notice) | Voice note transcription (automatic fallback) | Audio recordings | US |
-| [OpenAI](https://openai.com/policies/privacy-policy) ([DPA](https://openai.com/policies/data-processing-addendum), incorporated by reference; **BAA** in place since 23 December 2026) | Live voice (in testing) | Audio, images, conversation text | US |
+| [OpenAI](https://openai.com/policies/privacy-policy) ([DPA](https://openai.com/policies/data-processing-addendum), incorporated by reference; **BAA** in place since 23 December 2026) | Live voice | Audio, images, conversation text | US |
 
 Voice transcription runs entirely on Google. Gemini on Vertex AI handles it by default, and if that call fails Bower retries automatically on Google Cloud Speech-to-Text. Both are covered by our Google Cloud BAA, so transcription stays inside the same boundary for every customer workspace, Restricted mode or not.
 
