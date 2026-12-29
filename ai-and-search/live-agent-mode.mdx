@@ -44,7 +44,7 @@ Notes, photos and clips from a Live session are saved in a collection for that r
 | Running a protocol | One collection for the run, shared by everyone who works on that run | **Soil DNA Extraction QC · Run 4** |
 | A Live session with no protocol run | One collection for your session, made the first time it saves something. Each person gets their own | Named for when the session started, in your time zone: **Live session · 14 Dec 14:37 AEDT** |
 
-- A run's collection sits directly inside **Live sessions**. A run that spans several Live sessions, days, devices or people still saves into its one collection. A note you add on the [run record](/organisation/protocols#what-is-on-a-run-record) goes there too.
+- A run's collection sits directly inside **Live sessions**. A run that spans several Live sessions, days, devices or people still saves into its one collection. A note you add on the [run record](/organisation/protocols#what-is-on-a-run-record) goes there too. The collection's name follows the same rule as [captures](#how-captures-are-named) when more people can open **Live sessions** than the protocol.
 - A Live session spent only on a protocol run makes no collection of its own. A run collection made inside a session's collection before 15 December 2026 stays there.
 - Bower keeps track of the collection by its run or session, not its name, so you can rename or move it and new items still go there.
 - If you delete a run's collection, Bower makes a new one the next time something is saved for that run.
@@ -77,7 +77,7 @@ Every photo and clip from a live session is named in one pattern:
 | During a protocol run | Protocol · Run number · Step · Kind and count | **Cell Viability · Run 3 · A.4 · Photo 2** |
 | Outside a run | Live · Date and time taken · Kind and count | **Live · 26 Oct 15:11 · Video 1** |
 
-The step is labeled as it is on the run record. The count is per kind: in a run, the photos or clips on that step; outside a run, those from the session. If you name a photo when you ask for it, it keeps your name.
+The step is labeled as it is on the run record. The count is per kind: in a run, the photos or clips on that step; outside a run, those from the session. If you name a photo when you ask for it, it keeps your name. If more people can open the place it is saved than can open the protocol, the name starts with **Protocol run** and a short code instead of the protocol's title. Names are set when the item is made, so restricting a protocol later doesn't change them.
 
 ### Taking a photo yourself
 
@@ -125,7 +125,7 @@ When you're finished, open the protocol on the web to review the draft and appro
 Standby works in the Bower app, on Bower Glasses and in your phone's browser. Use it for a private conversation, a call, or a long session where you want Bower available but not listening.
 
 - **To enter standby:** say a [standby phrase](/ai-and-search/voice-commands-by-device#standby), or tap the moon button at the top of the live screen (app) or the standby button (browser).
-- **To wake Bower:** say *"Hey Bower"*, or tap the sun button or the standby notice (app) or the standby button (browser). In your phone's browser, *"Bower"* on its own after a pause also wakes it, and your question can follow straight on: *"Bower, which tray is next?"* On Bower Glasses, any press of the glasses button wakes Bower and does nothing else.
+- **To wake Bower:** say a [wake phrase](/ai-and-search/voice-commands-by-device#standby), or tap the sun button or the standby notice (app) or the standby button (browser). Your question can follow straight on: *"Bower, which tray is next?"* On Bower Glasses, any press of the glasses button wakes Bower and does nothing else.
 - **Chimes:** in the app, a chime plays when Bower goes on standby and when it wakes, on your phone or through your glasses.
 - **Wake word mode:** being tested with a few accounts, and off for everyone else. Live answers everything it hears until you put it on standby, and it stays on standby until you wake it. Where wake word mode is on, Bower answers your question and any follow-up, then goes back into standby 8 seconds after its answer finishes; say *"Thank you"* or *"That's all"* to put it on standby straight away.
 - **Time limit:** a session left in standby for 2 minutes ends. In the app, a chime plays first.
@@ -222,8 +222,6 @@ Ask for a note during a run ([phrases](/ai-and-search/voice-commands-by-device#i
 | That the note is about the run as a whole, such as *"A note on the whole run: the incubator ran warm all week"* | **Run analysis** |
 
 Bower doesn't bring these notes up on later runs, so if a change should apply every time, edit the protocol.
-
-Bower no longer keeps per-step tips between runs; the **Bower AI annotations** entry has been removed from the protocol menu.
 
 ## Visual watchers
 

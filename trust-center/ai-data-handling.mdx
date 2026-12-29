@@ -77,7 +77,7 @@ If you work with especially sensitive material (protected health information, co
 
 - **AI processing stays on Google (Vertex AI)**, the provider covered by our signed BAA. Any AI route to a provider without a BAA is **blocked server-side**, and the block is enforced whether or not such a route currently exists.
 - **Content-bearing product analytics are disabled.** Session replay, autocapture, and every other content-bearing analytics capture are off; the analytics events that remain carry only event names and metadata. AI quality monitoring continues, at a BAA-covered provider, as described above.
-- **External sharing is disabled**: no new public share links.
+- **External sharing is disabled**: no new public share links, and existing ones stop working.
 - **Connectors, external AI app access, and literature lookups are unavailable**, because each sends content to a third party without a BAA.
 - **Word document conversion happens inside Bower** rather than at a third-party service.
 
