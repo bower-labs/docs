@@ -106,7 +106,7 @@ There is also an hourly limit on how much of this work your connected apps can s
 
 ## Privacy and security
 
-- Bower never sees your AI app's credentials. The app and Bower exchange only OAuth tokens, issued and rotated by WorkOS AuthKit, Bower's identity partner.
+- Bower never sees your AI app's credentials. The app and Bower exchange only OAuth tokens, issued by Bower's identity provider.
 - A download link for a file is time-limited. Bower records each link it gives your app in the workspace [audit log](/trust-center/audit-logs): who asked, which file, when, and when the link expires. The link itself is never stored.
 - Access tokens last about an hour. Apps that support MCP refresh tokens renew them without asking you to sign in again.
 - A token for one workspace never returns data from another, even if you belong to both.

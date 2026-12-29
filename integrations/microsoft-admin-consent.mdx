@@ -17,7 +17,7 @@ The Microsoft Workspace connector lets a researcher search and read their own On
 | `User.Read`, `openid`, `profile`, `email` | Identify the signed-in person and show which account is connected |
 | `offline_access` | Keep the connection working without signing in again on every search |
 
-Bower requests no write permissions and no application (app-only) permissions, so it can't create, change, or delete anything in Microsoft 365, and it can't read anyone's data without that person signing in. OAuth tokens are held by our managed connector gateway, not stored in Bower.
+Bower requests no write permissions and no application (app-only) permissions, so it can't create, change, or delete anything in Microsoft 365, and it can't read anyone's data without that person signing in. OAuth tokens are held by our connector provider, not stored in Bower.
 
 ## Why an admin has to approve it
 
