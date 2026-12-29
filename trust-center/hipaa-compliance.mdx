@@ -13,11 +13,11 @@ Separately from the controls on this page, Bower's health information security p
 
 When enabled, three restrictions take effect immediately:
 
-- **AI processing is restricted to providers covered by a signed Business Associate Agreement**, today Google Cloud. Every other AI provider is blocked. Every AI feature already runs there for all customer workspaces, so this restriction is a guarantee that it stays that way rather than a change you will notice.
+- **AI processing is restricted to Google Cloud**, covered by our signed Business Associate Agreement. Every other AI provider is blocked. Every AI feature already runs there for all customer workspaces, so this restriction is a guarantee that it stays that way rather than a change you will notice.
 - **Content only reaches services covered by a BAA.** AI quality monitoring runs at a provider covered by our signed BAA, so request and response text stays inside that boundary rather than being withheld from it. Session replay, autocapture, and every other content-bearing analytics capture remain disabled. Plain analytics events, which carry only event names and metadata and never content, still operate.
 - **External sharing is disabled.** Share links cannot be created for any artifact in the workspace, and every existing share link stops working.
 
-These restrictions are enforced on our servers, not only in the app.
+The AI and sharing restrictions are enforced on our servers, not only in the app.
 
 ### What still works in Restricted mode
 
@@ -27,7 +27,7 @@ The following features remain available. Those that use AI run on Google Cloud, 
 - Text extraction from photos
 - AI-generated descriptions for attachments
 - Chat with Bower, note authoring, summaries, and titles
-- Search, the Workspace visualizer (the knowledge graph), protocols, equipment, and audit logs, which never leave Bower
+- Search, the Workspace visualizer (the knowledge graph), protocols, equipment, and audit logs
 
 ### What is not available in Restricted mode
 
@@ -36,7 +36,7 @@ Most of these send content to a third party that has not signed a BAA, so the wo
 | Capability | What happens in Restricted mode |
 | --- | --- |
 | **Connectors** (Google Drive, Notion, OneNote, and the rest) | Unavailable. Connecting an account and importing from one are both blocked. |
-| **AI app access** (connecting Bower to Claude, ChatGPT, or another AI app) | Blocked. Those apps reach Bower through a gateway that is not BAA-covered. |
+| **AI app access** (connecting Bower to Claude, ChatGPT, or another AI app) | Blocked. Those apps connect through a provider without a BAA. |
 | **[Calls](/workspaces-and-account/calls)** | Unavailable. Calls are not yet offered in Restricted mode. |
 | **Share links** | Cannot be created. Links made before Restricted mode was enabled stop working when it is turned on. |
 | **Literature and citation lookups in Bower** (OpenAlex, Crossref, Semantic Scholar, arXiv, Europe PMC, Unpaywall, ORCID) | Unavailable. Searching them would send your query to a public scholarly API. |
@@ -45,7 +45,7 @@ Most of these send content to a third party that has not signed a BAA, so the wo
 | **Embedded images in Word (.docx) imports** | The document still imports, converted inside Bower, but embedded images are not brought across. See below. |
 | **AI quality monitoring** | Available. Request and response text is retained, at a provider covered by our signed BAA and named on the [sub-processor list](/trust-center/sub-processors). |
 | **Session replay, autocapture, and heatmaps** | Disabled for the workspace regardless of cookie consent. The plain analytics events that remain carry only event names and metadata, never content. |
-| Any AI provider without a signed BAA | Blocked. |
+| Any AI provider other than Google Cloud | Blocked. |
 
 If you try to use a blocked feature, Bower tells you it is unavailable in this workspace rather than failing quietly.
 

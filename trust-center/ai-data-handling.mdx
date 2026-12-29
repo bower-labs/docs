@@ -21,7 +21,7 @@ For the authoritative, always-current list of every service that processes data 
 
 | Provider | What it is used for | Location | Covered by our BAA? |
 |----------|--------------------|----------|---------------------|
-| **Google Cloud** | Every AI feature: chat, transcription, text extraction, document understanding, search, and live voice and video | US; some requests may be processed elsewhere | **Yes** |
+| **Google Cloud** | Every AI feature: chat, transcription, text extraction, document understanding, search, and live voice and video | US; most requests may be processed elsewhere | **Yes** |
 
 **Every AI feature in Bower runs on Google Cloud**, which is covered by a signed Business Associate Agreement (BAA). That is true for all customer workspaces, not only those in [Restricted mode](/trust-center/hipaa-compliance): Restricted mode adds the other protections described below, but AI inference is already inside the BAA boundary everywhere.
 
@@ -41,14 +41,15 @@ Today that right covers operational telemetry that is de-identified by construct
 
 ## Where does my data go in transit?
 
-Bower sends content to an AI provider from its own servers, over an encrypted connection. Your browser or device never talks to an AI provider directly. Our main stores for your workspace content are in the US (some logs are kept elsewhere, see [Data residency](/trust-center/sub-processors#data-residency)). Some AI requests may be processed in another region while they are in flight; they stay covered by our BAA.
+Bower sends content to an AI provider from its own servers, over an encrypted connection. Your browser or device never talks to an AI provider directly. Our main stores for your workspace content are in the US (some logs are kept elsewhere, see [Data residency](/trust-center/sub-processors#data-residency)). Most AI requests, including chat, transcription and text extraction, may be processed outside the US while they are in flight; they stay covered by our BAA.
 
 ## Where is my data stored?
 
-Two different things, kept separate:
+Three different things, kept separate:
 
 - **Your research data** (notes, files, transcripts) is stored in **Bower's database and file storage** on Google Cloud in the US. It stays there until you delete it. See [Data privacy](/trust-center/data-privacy) for retention and deletion.
-- **The AI providers** receive your content only to produce a result:
+- **What Bower remembers about you** is stored on Google Cloud in the US until you delete it. See [What Bower remembers](/ai-and-search/personal-preferences#what-bower-remembers).
+- **The AI providers** otherwise receive your content only to produce a result:
   - **Google Cloud**: never used for training. Google keeps a little for short, fixed periods:
     - a prompt its automated abuse checks flag, up to 90 days, which authorized Google staff may review;
     - when an answer uses Google Search, the request and answer, up to 3 days;
@@ -75,13 +76,13 @@ These records are **deleted after 365 days**. The period runs from when each rec
 
 If you work with especially sensitive material (protected health information, confidential or unpublished research, trade secrets, regulated data), enable **[Restricted mode (HIPAA-ready)](/trust-center/hipaa-compliance)** on the workspace. It enforces the strictest controls:
 
-- **AI processing stays on Google Cloud**, covered by our signed BAA. AI providers without a BAA are **blocked**.
+- **AI processing stays on Google Cloud**, covered by our signed BAA. Every other AI provider is **blocked**.
 - **Content-bearing product analytics are disabled.** Session replay, autocapture, and every other content-bearing analytics capture are off; the analytics events that remain carry only event names and metadata. AI quality monitoring continues, at a BAA-covered provider, as described above.
 - **External sharing is disabled**: no new public share links, and existing ones stop working.
 - **Connectors, external AI app access, and literature lookups are unavailable**, because each sends content to a third party without a BAA.
 - **Word document conversion happens inside Bower** rather than at a third-party service.
 
-These restrictions are enforced on our servers and cannot be bypassed from the app. Restricted mode is HIPAA-ready, and the same controls are useful for anyone who wants their workspace inside the tightest possible boundary.
+The AI and sharing restrictions are enforced on our servers and cannot be bypassed from the app. Restricted mode is HIPAA-ready, and the same controls are useful for anyone who wants their workspace inside the tightest possible boundary.
 
 Bower acts as a **Business Associate** under HIPAA, not a Covered Entity. If you will place PHI in Bower you need a signed BAA with us, and you should enable Restricted mode on that workspace: it is how these controls are enforced.
 

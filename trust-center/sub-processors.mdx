@@ -13,7 +13,7 @@ This page covers services that process data **inside Bower**. Cookies and tags o
 
 For most providers, the DPA is **incorporated by reference** into the vendor's commercial terms: when we accept those terms to use the service, the DPA's data-protection obligations (including GDPR Standard Contractual Clauses for international transfers, UK/Swiss equivalents, and CCPA/CPRA) apply automatically, with no separate signature required. Where a provider publishes its DPA, we link it next to the service below. For more detail on any agreement, email [privacy@bowerlabs.ai](mailto:privacy@bowerlabs.ai).
 
-Separately, **HIPAA** protections require a signed Business Associate Agreement (BAA). Only providers with a signed BAA (currently Google Cloud and Langfuse) may process content for workspaces in **[Restricted mode](/trust-center/hipaa-compliance)**; every other provider on this page is blocked from it. [Calls](#calls) have their own note below. Our BAA with PostHog does not cover PostHog's own AI features, so PostHog receives behavior data only (event names and metadata), never your content, from any workspace, Restricted or not. A BAA with Amazon Web Services covers account email, which carries no research content either.
+Separately, **HIPAA** protections require a signed Business Associate Agreement (BAA). Only Google Cloud and Langfuse, both covered by a signed BAA, may process content for workspaces in **[Restricted mode](/trust-center/hipaa-compliance)**; every other provider on this page is blocked from it. [Calls](#calls) have their own note below. Our BAA with PostHog does not cover PostHog's own AI features, so PostHog receives behavior data only (event names and metadata), never your content, from any workspace, Restricted or not. A BAA with Amazon Web Services covers account email, which carries no research content either.
 
 ## Infrastructure & hosting
 
@@ -37,7 +37,7 @@ When you use AI features (Bower chat, voice transcription, photo text extraction
 
 | Service | Purpose | Data processed | Location |
 |---------|---------|---------------|----------|
-| [Google Cloud](https://cloud.google.com/terms/cloud-privacy-notice) | AI features: chat, live voice and video, voice transcription, text extraction from images, search | Text, images, audio, video streams | US; some requests may be processed elsewhere |
+| [Google Cloud](https://cloud.google.com/terms/cloud-privacy-notice) | AI features: chat, live voice and video, voice transcription, text extraction from images, search, what Bower remembers about you | Text, images, audio, video streams | US; most requests may be processed elsewhere |
 | [OpenAI](https://openai.com/policies/privacy-policy) ([DPA](https://openai.com/policies/data-processing-addendum), incorporated by reference; **BAA** in place) | Live voice | Audio, images, conversation text | US |
 
 Voice transcription runs entirely on Google Cloud and is covered by our BAA, in every customer workspace, Restricted mode or not.
@@ -125,13 +125,13 @@ These are public scholarly registries and biology databases handling public iden
 
 ## Data residency
 
-Our main stores for your account data and workspace content are on Google Cloud in the **United States**:
+Our main stores for your account data and workspace content are on Google Cloud in the **United States**. Some logs are kept elsewhere:
 
 - **Database, uploaded files, backups and product usage data** are kept in the United States.
 - **Service and audit logs**, which can include IP addresses, account identifiers and some database records, may be stored outside the US.
 - **Logs of who accessed our file storage, and our compliance audit reports**, are kept in Australia.
 
-AI processing happens in the locations listed above. Some AI requests may be processed outside the US.
+AI processing happens in the locations listed above. Most AI requests may be processed outside the US while they are in flight.
 
 ## Changes to this list
 
