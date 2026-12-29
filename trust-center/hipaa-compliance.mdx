@@ -13,7 +13,7 @@ Separately from the controls on this page, Bower's health information security p
 
 When enabled, three restrictions take effect immediately:
 
-- **AI processing is restricted to Google (Vertex AI) only.** Only routes covered by a signed Business Associate Agreement are permitted; any AI route to a provider without a BAA is blocked at the API level. Every AI feature already routes to Vertex AI for all workspaces, so this restriction is a guarantee that it stays that way rather than a change you will notice.
+- **AI processing is restricted to Google (Vertex AI) only.** Only routes covered by a signed Business Associate Agreement are permitted; any AI route to a provider without a BAA is blocked at the API level. Every AI feature already routes to Vertex AI for all customer workspaces, so this restriction is a guarantee that it stays that way rather than a change you will notice.
 - **Content only reaches services covered by a BAA.** AI quality monitoring runs at a provider covered by our signed BAA, so request and response text stays inside that boundary rather than being withheld from it. Session replay, autocapture, and every other content-bearing analytics capture remain disabled. Plain analytics events, which carry only event names and metadata and never content, still operate.
 - **External sharing is disabled.** Share links cannot be created for any artifact in the workspace, and every existing share link stops working.
 
