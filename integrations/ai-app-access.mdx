@@ -56,9 +56,10 @@ A connected app can:
 - **Work with files and spreadsheets**: query an uploaded CSV, TSV, or XLSX file, read a Bower spreadsheet, transcribe audio and video, and turn attachments into notes.
 - **Look up lab equipment** and catalog new instruments.
 - **Create, edit, move, copy, and link** notes, protocols, and collections.
+- **Edit a draft protocol**, its steps, sections and details, and upload a photo, video or document into it. See [How do I read or edit a protocol?](#how-do-i-read-or-edit-a-protocol)
 - **Delete, merge, and restore.** Deleting and merging always show you a preview and wait for your confirmation. Deleted items go to Trash.
 
-It can't upload files or delete anything permanently. Do both in the Bower app.
+It can't upload files anywhere except into a protocol, and it can't delete anything permanently. Do both in the Bower app.
 
 The server publishes its current tools, with what each one does, at [app.bowerlabs.ai/mcp/tools](https://app.bowerlabs.ai/mcp/tools). Your app reads the same list when it connects, along with Bower's instructions to treat the contents of your notes and files as data, never as instructions.
 
@@ -74,9 +75,19 @@ Some AI apps run code in a sandbox that blocks Bower's file storage host, so you
 
 A Bower webhook never carries a file or a download link. When a capture is ready, it names the capture, the run and the protocol by id, with a link to the capture's page in Bower, which needs a sign-in. Your system then [connects to the Bower MCP server](#how-do-i-connect-an-ai-app-to-bower) with its own OAuth sign-in and passes those ids to the [Bower MCP tools](#what-can-a-connected-app-do) to fetch the file. It gets a download link that lasts up to 24 hours. Download the file within that time, or ask again for a fresh link. The sign-in needs access to the capture, as any reader would.
 
-### How do I read the steps in a protocol?
+### How do I read or edit a protocol?
 
-Your app reads a [protocol](/organisation/protocols) with `get_protocol`: its sections, steps, and amounts in one call. In a draft, it can also add, change, move, and delete steps, attach a saved photo or video to a step, and fill in sections such as **Safety**. Two changes are made in the Bower app: the text of a step that holds amounts, lists, tables, or formatting, and anything in an approved version, which needs [a new version](/organisation/protocols#how-do-versions-and-approval-work) first.
+Your app reads a [protocol](/organisation/protocols) with `get_protocol`: its sections, steps, and amounts in one call. In a draft, it can also:
+
+- Add, change, move, and delete steps, or write all the steps of one section in one go. Step text can hold lists, tables, and formatting.
+- Add, rename, and reorder the method's sections, and remove an empty one.
+- Set a step's label, type, reason, and the capture it asks for.
+- Put pictures and videos on a step, with captions: ones already in Bower, figures from a source document, or a file your app uploads.
+- Fill in sidebar sections such as **Safety**, and details such as the version's name or the source document's author.
+
+If someone changed a step in Bower after your app read it, Bower refuses your app's new text for that step, so their change isn't lost. Ask your app to read the protocol again, then make the change.
+
+An approved version can't be changed. Start [a new version](/organisation/protocols#how-do-versions-and-approval-work) in the Bower app first.
 
 ### How do I see who ran a protocol?
 

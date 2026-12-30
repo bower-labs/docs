@@ -11,18 +11,33 @@ Mixed batches are fine, so you don't need to sort files by type before you uploa
 
 | File type | What Bower does |
 | --- | --- |
-| Word documents (.docx) | Converted to an editable note. Tables, text color and highlighting are kept. |
+| Word documents (.docx) | Converted to an editable note. See [What does a note keep from a Word document?](#what-does-a-note-keep-from-a-word-document) |
 | Old Word documents (.doc) | Saved as an attachment you can download. Bower can't read this format. To get a note, open the file in Word, save it as .docx, and upload that copy. |
 | Voice recordings and audio (.m4a, .mp3, .wav, .aac, .flac, .ogg) | Transcribed into a note, with scientific vocabulary recognition. |
 | Plain text and Markdown (.txt, .md) | Read directly into a note. |
 | Images (.jpg, .png, .heic, .webp, .tiff and more) | Bower reads text, tables, equations and figure regions. If it finds text, it creates an editable note. A photo or figure with no text stays an attachment, searchable by its AI-generated description. |
 | PDFs | The text layer is extracted so the PDF is searchable, and it stays an attachment. A scanned PDF with no text layer is saved but not read yet. To get an editable note, or to read a scanned PDF, open the attachment, click **More options**, then **Convert to note**. |
-| Videos (.mp4, .mov, .m4v, .avi) | Saved as a playable attachment, up to 10 minutes long. Video is not transcribed. |
+| Videos (.mp4, .mov, .m4v, .avi) | Saved as a playable attachment, up to 10 minutes long. Video is not transcribed. If Bower can't process one, a **Video couldn't be processed** notification says why. |
 | Code files | Saved as an attachment, with its contents searchable. |
 | CSV and Excel (.csv, .xlsx) | Becomes an editable spreadsheet. See [Spreadsheets](/organisation/spreadsheets) for the exceptions. |
 | Anything else (.zip and so on) | Saved as an attachment you can find by its file name. |
 
 When a file becomes a note, the original file is attached to that note, so nothing is discarded.
+
+## What does a note keep from a Word document?
+
+Headings, lists, tables, pictures, text color and highlighting, and also:
+
+- **Signs, superscripts and subscripts**, such as μ, 10⁶ and CO₂.
+- **Short equations**, as text on the line.
+- **Checkboxes**, as the characters ☒ and ☐. They are text, so you can't tick them. For tasks you can tick, add a [task list](/capture/editor#lists).
+- **Footnotes and endnotes**, as numbers such as [1] in the text, with the notes in a **Footnotes** list at the end. The numbers aren't links.
+
+If pictures, signs or equations didn't come through, a callout at the top of the note says so. A sign or equation Bower couldn't read is usually marked where it belongs, such as **[symbol not read]**. If the callout says signs may have come through as ordinary letters, check every amount against the original Word document, which is attached to the note. Footnotes Bower couldn't read are mentioned at the end.
+
+In [Restricted mode](/trust-center/hipaa-compliance), pictures stay in the original document only.
+
+Notes you've already imported don't change. To bring an older one up to date, import the document again.
 
 ## How to import
 
@@ -55,6 +70,7 @@ When you import from the protocol library, Word documents (.docx), text files an
 ## After import
 
 - Each note and attachment is searchable as soon as processing finishes.
+- If a file can't be read, it's still saved. See [Files Bower could not read](/organisation/workspace-items#files-bower-could-not-read).
 - Images are searchable by their AI-generated description, so you can find a photo of a gel by searching for "gel electrophoresis" even if the file is called `IMG_4382.jpg`.
 - Equations are kept as editable mathematical notation when Bower can recognize them.
 - Diagrams and other figure regions appear inline as crops from the source image, in reading order. Bower does not redraw them.

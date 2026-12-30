@@ -34,13 +34,13 @@ Yes. Open the note, click **⋮**, then **Convert to protocol**. Bower opens the
 
 ### What happens while Bower reads my document?
 
-The page shows **Reading your document**, or **Reading your protocol** for a converted note, and the library shows **Importing**. A long protocol takes a few minutes; you can leave the page while it works.
+The page shows **Reading your document**, or **Reading your protocol** for a converted note, and the library shows **Importing**. Your own text takes a minute or two, and a long document can take 10 to 30 minutes. You can leave the page while it works.
 
 If Bower can't find enough procedural detail, or reading stops partway, the page says why. What you can do next depends on where the protocol came from:
 
 | Made from | What you can do |
 | --- | --- |
-| A file | If Bower found too little detail, ask in the chat to try again and extract whatever it can. If the import stopped, delete the protocol and import the file again. |
+| A file | If Bower found too little detail, ask in the chat to try again and extract whatever it can. If the import stopped or didn't finish, click **Move to Trash** and import the file again. If the page says **This document could not be read**, you can also paste the steps into the chat as text. Only people who can edit the protocol see the button. |
 | Your own text, such as a converted note | Nothing is lost: your text is kept as the protocol's source file, `Original note.md`. If Bower finds no steps in it, the protocol starts empty, as with **Start from scratch**, ready for you to add steps. If reading stops partway, click **Try again**, or **Keep it as a note** to turn it back into a note with your text. Only people who can edit the protocol see these buttons. |
 
 ## What's on a protocol page?
@@ -68,6 +68,7 @@ In a draft:
 - Hover over a step and click **Remove step** to delete it.
 - Use a section's actions to merge it into the one above, or remove it.
 - Click **Add media** to attach a picture, video or file to a step.
+- Write common mistakes on their own line, starting with "Take care:", such as *Take care: keep the lysate on ice*. When you ask Bower to write a protocol's steps for you, it ends each hands-on step with lines like this. Check them as you would any step.
 
 Changes save automatically. **Undo** and **Redo** are at the top of the page, or press Cmd+Z and Shift+Cmd+Z.
 
@@ -155,7 +156,7 @@ The button shows only on a computer, on an open run, paused or in progress. A ru
 | **Open · step 3 of 6 · last activity 14:02** | In progress at step 3. 14:02 is the last recorded activity. |
 | **Paused · step 3 of 6 · last activity 14:02** | Paused at step 3. |
 | **Completed · 6 of 6 (1 skipped)** | Every step was done or skipped. |
-| **Ended early · 2 of 6** | Closed before the last step: ended, replaced by a new run, or closed after Live lost the connection. |
+| **Ended early · 2 of 6** | Closed before the last step: ended, replaced by a new run of the same protocol, or closed after Live lost the connection. |
 
 Each run also shows its version, such as **v2**, or **Earlier** for runs from before the protocol had versions.
 
@@ -240,9 +241,13 @@ Yes. Ask Bower in the chat, for example "What are the safety notes for the PCR s
 
 Bower keeps both changes. A banner appears on the step: click **Review** to compare them, then **Keep mine** or **Use theirs**.
 
+In the sidebar, changes to different rows are both saved. If someone else changed the same row, Bower asks you to check it and save again.
+
 ## What if an import misses something?
 
-When an import misses a part of your document, such as a table or the materials list, a notice at the top of the page lists what's missing and where in the source, when Bower knows. Check those parts against your original document.
+When an import misses a part of your document, such as a table or the materials list, a notice at the top of the page counts what's missing, such as **3 things in the source could not be read**. Click it for the list, with the page in the source when Bower knows it. Check those parts against your original document, then click **✕** to dismiss the notice.
+
+If a document's pictures take your workspace over its storage, Bower keeps them and finishes the import, and the page shows **Storage limit reached**. See [Billing](/workspaces-and-account/billing).
 
 ## What happened to protocols written as a document?
 
