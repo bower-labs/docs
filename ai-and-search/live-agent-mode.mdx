@@ -122,7 +122,7 @@ When you're finished, open the protocol on the web to review the draft and appro
 
 ## Stopping the video
 
-In the Bower app, tap **Stop video** on the live screen to stop sending Bower the picture from your phone or glasses. Bower still hears you, and you can still take photos and record. Tap **Send video** when you want it to look again; on glasses, the picture takes a few seconds to come back. If a recording is running, Bower gets the picture until the recording stops.
+In the Bower app, tap **Stop video** on the live screen to stop sending Bower the picture from your phone or glasses. Bower still hears you, and you can still take photos and record. Tap **Send video** when you want it to look again; on glasses, the picture takes a few seconds to come back. If the screen says **Recording: video still sent**, Bower gets the picture until that recording stops.
 
 ## Standby mode
 
@@ -139,7 +139,7 @@ On standby, Bower stays silent and does nothing it hears asked, such as taking a
 What Bower receives on standby depends on the device:
 
 - **Phone browser:** Bower's servers receive no audio or video. Your browser's own speech recognition listens for the wake word, so the microphone stays on. Where Chrome can recognize speech on your device, the audio stays on your device; otherwise, in Chrome and Edge, it goes to Google's or Microsoft's speech service, not to Bower. Chrome downloads its on-device speech model when you tap to start Live or wake Bower.
-- **Bower app and Bower Glasses:** the microphone stays on and its audio still goes to Bower, which is how Bower hears the wake phrase. If the camera is on, its video still goes to Bower too. Bower's replies don't play until you wake it.
+- **Bower app and Bower Glasses:** the microphone stays on and its audio still goes to Bower, which is how Bower hears the wake phrase. If the camera is on, its video still goes to Bower too, unless you've tapped **Stop video**. Bower's replies don't play until you wake it.
 
 ## Execution mode (running a protocol)
 
@@ -183,7 +183,7 @@ To pick it up again by voice, start Live and say *"Resume my run"*, or name the 
 
 - With paused runs of more than one protocol, Bower names up to three, newest first, with how long ago each was paused, and asks which one. Answer with the protocol's name.
 - When the run resumes, Bower says how long it was paused and where you are, for example *"It was paused 2 days ago. You're on step 4 of 9, with 3 recorded."*
-- If you ask to start a protocol again and its paused run is a day old or more, Bower asks whether to start fresh or resume it.
+- If you ask to start a protocol again and you left its run a day or more ago with steps done, Bower asks whether to start fresh or resume it.
 - If the protocol has since been moved to the trash, deleted, or you no longer have access to it, Bower says so and leaves the run paused.
 
 #### Switching to another protocol
